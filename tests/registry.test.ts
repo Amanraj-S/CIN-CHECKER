@@ -76,7 +76,7 @@ it('rejects malformed, oversized, cross-origin, extra and unsupported input', as
     [request(undefined, 'https://other.test'), 403],
     [request(undefined, undefined, 'text/plain'), 415],
     [request(JSON.stringify({ id: samples[0], extra: true })), 400],
-    [request('{"id":"AAA-1234"}'), 400],
+    [request('{"id":"AAA1234"}'), 400],
   ] as const)
     expect((await handle(req, key)).status).toBe(status)
   expect(send).not.toHaveBeenCalled()
@@ -120,6 +120,21 @@ it('completes the public endpoint flow with a sandbox key and valid provider fix
       headers: expect.objectContaining({ 'x-api-key': key }),
       redirect: 'error',
     }),
+  )
+})
+it('checks any valid CIN from the supplied sandbox list', async () => {
+  const handle = setup()
+  const id = 'U74110KA2016PTC120161'
+  send.mockResolvedValue(Response.json(fixture(id)))
+  const response = await handle(request(JSON.stringify({ id })), key)
+  expect(response.status).toBe(200)
+  expect(await response.json()).toMatchObject({
+    state: 'found',
+    name: 'Fixture',
+  })
+  expect(send).toHaveBeenCalledWith(
+    `https://api.filesure.in/v1/companies/${id}`,
+    expect.anything(),
   )
 })
 it.each([

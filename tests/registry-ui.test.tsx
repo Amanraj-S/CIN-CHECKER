@@ -22,7 +22,7 @@ it.each([
   ['timeout', /Request timeout/],
   ['unavailable', /Service unavailable/],
   ['configuration', /Configuration unavailable/],
-  ['unsupported', /Unsupported sandbox/],
+  ['unsupported', /Not present in FileSure sandbox data/],
   ['found', /Service unavailable/],
 ] as const)('explains %s with no fabricated record', async (state, message) => {
   vi.stubGlobal('fetch', vi.fn().mockResolvedValue(Response.json({ state })))
@@ -39,4 +39,26 @@ it('shares a single pending request and result for duplicate rows', async () => 
   fireEvent.click(buttons[1]!)
   expect(await screen.findAllByText('Fixture')).toHaveLength(2)
   expect(send).toHaveBeenCalledTimes(1)
+})
+
+it('checks a valid CIN outside the built-in sample data', async () => {
+  const send = vi
+    .fn()
+    .mockResolvedValue(
+      Response.json({ state: 'found', name: 'Fixture company' }),
+    )
+  vi.stubGlobal('fetch', send)
+  render(
+    <RegistryProvider>
+      <Registry id="U74110KA2016PTC120161" />
+    </RegistryProvider>,
+  )
+  fireEvent.click(screen.getByRole('button', { name: 'Check Registry' }))
+  expect(await screen.findByText('Fixture company')).toBeTruthy()
+  expect(send).toHaveBeenCalledWith(
+    '/api/registry',
+    expect.objectContaining({
+      body: JSON.stringify({ id: 'U74110KA2016PTC120161' }),
+    }),
+  )
 })

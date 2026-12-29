@@ -11,8 +11,13 @@ test('only sends the selected sample and ignores stale fixture results', async (
     finish = resolve
   })
   await page.route('**/api/registry', async (route) => {
-    calls.push(route.request().postDataJSON())
-    if (calls.length === 1) await wait
+    const body = route.request().postDataJSON()
+    calls.push(body)
+    if (body.id === 'U22211PN1872PTC000006') {
+      await route.fulfill({ json: { state: 'unsupported' } })
+      return
+    }
+    if (calls.length === 2) await wait
     await route.fulfill({
       json: { state: 'found', name: '<em>Test fixture</em>', status: 'Active' },
     })
@@ -22,14 +27,19 @@ test('only sends the selected sample and ignores stale fixture results', async (
   await click('Try sample data')
   await click('Check IDs')
   await click('Details for line 3')
-  await expect(page.getByText(/Unsupported sandbox/)).toBeVisible()
+  await click('Check Registry')
+  await expect(
+    page.getByText(/Not present in FileSure sandbox data/),
+  ).toBeVisible()
   await click('Details for line 2')
-  expect(calls).toEqual([])
+  expect(calls).toEqual([{ id: 'U22211PN1872PTC000006' }])
   await click('Check Registry')
   await expect(
     page.getByRole('button', { name: 'Check Registry' }),
   ).toBeDisabled()
-  await expect.poll(() => calls).toEqual([{ id: samples[1] }])
+  await expect
+    .poll(() => calls)
+    .toEqual([{ id: 'U22211PN1872PTC000006' }, { id: samples[1] }])
   await click('Clear')
   await click('Try sample data')
   await click('Check IDs')
@@ -38,7 +48,11 @@ test('only sends the selected sample and ignores stale fixture results', async (
   await expect(page.getByText('Not checked.')).toBeVisible()
   await click('Check Registry')
   await expect(page.getByText('<em>Test fixture</em>')).toBeVisible()
-  expect(calls).toEqual([{ id: samples[1] }, { id: samples[0] }])
+  expect(calls).toEqual([
+    { id: 'U22211PN1872PTC000006' },
+    { id: samples[1] },
+    { id: samples[0] },
+  ])
 })
 
 test('local dev route reports an invalid test configuration without contacting FileSure', async ({
@@ -54,4 +68,18 @@ test('local dev route reports an invalid test configuration without contacting F
     await page.getByRole('button', { name, exact: true }).click()
   }
   await expect(page.getByText(/Configuration unavailable/)).toBeVisible()
+})
+
+test('checks a valid CIN from the supplied sandbox list', async ({ page }) => {
+  await page.goto('/')
+  await page.route('**/api/registry', (route) =>
+    route.fulfill({ json: { state: 'found', name: 'Fixture company' } }),
+  )
+  await page
+    .getByRole('textbox', { name: 'Enter IDs' })
+    .fill('U74110KA2016PTC120161')
+  await page.getByRole('button', { name: 'Check IDs' }).click()
+  await page.getByRole('button', { name: 'Details for line 1' }).click()
+  await page.getByRole('button', { name: 'Check Registry' }).click()
+  await expect(page.getByText('Fixture company')).toBeVisible()
 })

@@ -12,7 +12,7 @@ A finance professional with a mixed list of Indian company and LLP identifiers s
 |AAA-1234|Valid LLPIN · LLP · listing, state, year and company type unavailable|
 |AAA1234|Invalid · insert a hyphen after the third letter|
 
-These are format examples. They make no claim about registration. **Check IDs** stays in the browser. **Check Registry** sends only one selected, supported example through a server to FileSure's free sandbox. A missing record is no evidence of fraud.
+These are format examples. They make no claim about registration. **Check IDs** stays in the browser. **Check Registry** sends one selected, format-valid CIN or LLPIN through a server to FileSure's free sandbox. FileSure reports whether it has that record in its sandbox. A missing record is no evidence of fraud.
 
 ## Review locally
 
@@ -35,7 +35,7 @@ Check up to **10,000 nonblank IDs** per batch. Results show 25 rows at a time. E
 
 1. In the project root, open `.env.local`. On a fresh checkout copy `.env.example` to `.env.local` first. Paste your **free sandbox** key after `FILESURE_API_KEY=`. Keep public access disabled. Never put the key in source code, a browser field, Git or chat.
 2. Restart `npm run dev` and open the localhost URL. The static preview has no registry server.
-3. Choose **Try sample data → Check IDs → Details → Check Registry** on line 1 (U74999HR2015FTC056386) or line 2 (AAB-8737). Check each separately. A match shows the returned name and any available status. Line 3 is outside this demo's allowed set. Line 4 is invalid.
+3. Choose **Try sample data → Check IDs → Details → Check Registry** on any valid CIN or LLPIN. Each lookup sends only the selected ID. FileSure returns details for sandbox records and reports IDs outside its sandbox list. Line 4 of sample data is invalid.
 4. If configuration is unavailable, check the filename, restart the server and verify the sandbox credentials and access. No retries run automatically. Local validation still works.
 
 The sandbox cannot establish live registration. Use [MCA](https://www.mca.gov.in/) for company or LLP master data. The public function stays off pending provider permission and platform checks. See [security controls](docs/security-performance.md).

@@ -2,7 +2,7 @@
 
 Module 07 implements the registry controls below. Site-wide hardening, cross-instance tests and deployment review remain open.
 
-The local adapter checks the loopback socket and Host. The handler compares Origin, rejects extra fields and requires a test prefix with UUID syntax. The upstream body limit is 2 MiB. Each process admits ten requests per rolling minute with two in flight and observes provider Retry-After locally. No persistent storage or automatic retries. Origin checks alone cannot prevent scripted abuse.
+The local adapter checks the loopback socket and Host. The handler compares Origin, rejects extra fields and requires a test prefix with a 48-character hexadecimal token. Only format-valid CINs and LLPINs are sent, after an explicit user click, to FileSure's fixed sandbox endpoint. FileSure determines sandbox membership. The upstream body limit is 2 MiB. Each process admits ten requests per rolling minute with two in flight and observes provider Retry-After locally. No persistent storage or automatic retries. Origin checks alone cannot prevent scripted abuse.
 
 Public access defaults off. Before setting FILESURE_PUBLIC_SANDBOX_ENABLED to true, obtain public display permission and test [Vercel Firewall SDK rules](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting-sdk) cin-client (client IP, ten/minute) and cin-shared (constant key sandbox, sixty/minute). Missing rules and errors block transport. Confirm plan, region scope, provider-wide limits and log redaction first. Per-process limits and regional counters cannot guarantee a worldwide ceiling. Keep disabled if these checks fail.
 

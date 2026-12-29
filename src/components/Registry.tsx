@@ -6,20 +6,14 @@ import {
   useState,
   type ReactNode,
 } from 'react'
-import {
-  failures,
-  samples,
-  type Match,
-  type Failure,
-} from '../../shared/registry'
+import { failures, type Match, type Failure } from '../../shared/registry'
 
 import { Button } from './Button'
 
 const messages = {
   idle: 'Not checked.',
   checking: 'Checking…',
-  unsupported:
-    'Unsupported sandbox identifier. This demo accepts only the first two IDs in Try sample data.',
+  unsupported: 'Not present in FileSure sandbox data.',
   missing: 'Record not found in the sandbox. This does not indicate fraud.',
   configuration:
     'Configuration unavailable. The server needs a working sandbox key and access.',
@@ -93,12 +87,7 @@ export function RegistryProvider({ children }: { children: ReactNode }) {
 
 export function Registry({ id }: { id: string }) {
   const { pending, answers, start } = useContext(Context)!
-  const supported = samples.some((sample) => sample === id)
-  const answer = !supported
-    ? 'unsupported'
-    : pending === id
-      ? 'checking'
-      : (answers[id] ?? 'idle')
+  const answer = pending === id ? 'checking' : (answers[id] ?? 'idle')
   return (
     <section className="space-y-2 border-y border-line py-3">
       <h3 className="font-semibold">FileSure sandbox</h3>

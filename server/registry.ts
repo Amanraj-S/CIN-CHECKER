@@ -1,7 +1,13 @@
 import { z } from 'zod'
-import { samples, type Failure, type Match } from '../shared/registry.js'
+import type { Failure, Match } from '../shared/registry.js'
 
-const input = z.strictObject({ id: z.enum(samples) })
+const identifier = /^(?:[LU]\d{5}[A-Z]{2}\d{4}[A-Z]{3}\d{6}|[A-Z]{3}-\d{4})$/i
+const input = z.strictObject({
+  id: z
+    .string()
+    .regex(identifier)
+    .transform((value) => value.toUpperCase()),
+})
 const name = z.string().trim().min(1).max(300)
 const status = z.string().trim().min(1).max(80).nullish()
 const meta = z.object({ requestId: z.string().min(1) })
