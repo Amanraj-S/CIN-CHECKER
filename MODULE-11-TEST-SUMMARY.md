@@ -1,8 +1,8 @@
 # Module 11 Playwright test summary
 
-Run date: 2026-12-29  
-Browser: Chromium 161.0.8219.4  
-Command: `npm run test:e2e -- --workers=1 --reporter=line`  
+Run date: 2026-12-29
+Browser: Chromium 161.0.8219.4
+Command: `npm run test:e2e -- --workers=1 --reporter=line`
 Result: **11 passed, 0 failed**
 
 | # | Test case | Checks performed | Result |
