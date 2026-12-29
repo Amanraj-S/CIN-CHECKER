@@ -1,6 +1,6 @@
 # CIN Checker
 
-**Module 01 · Research and architecture only** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
+**Module 02 · Design preview and development tools** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
 
 A finance professional with a mixed list of Indian company and LLP identifiers should be able to find errors, see the original line and understand what each number encodes. The planned public page requires no login.
 
@@ -16,7 +16,28 @@ These are format examples. They make no claim about registration. **Check IDs** 
 
 ## Review locally
 
-Open this folder in a Markdown viewer with Mermaid support. No dependencies, environment variables or setup required. There is no runnable app, npm project, CI, build, screenshot or deployment yet. Do not supply a key. Planned stack and module boundaries appear in the [architecture](docs/architecture.md). Setup commands will accompany the tooling.
+Use Node.js 24 LTS with npm. From the repository root run these commands in order.
+
+```sh
+npm ci --ignore-scripts
+npm run dev
+```
+
+Open the local link Vite prints. Press Tab and Enter to show the palette and Space to hide it. The preview runs without credentials. Identifier validation starts in Module 03 and the input screen is scheduled for Module 05.
+
+React and strict TypeScript power the preview. Vite builds the page, Tailwind supplies styles and Lucide provides icons. See the [architecture](docs/architecture.md) for future modules.
+
+## Quality checks
+
+Run `npm run format:check`, `npm run lint`, `npm run typecheck`, `npm test`, `npm run test:coverage` and `npm audit`. Use `npm run format` to apply Prettier. Build before browser tests so Playwright exercises the current production assets.
+
+```sh
+npm run build
+npx playwright install --only-shell chromium
+npm run test:e2e
+```
+
+Use `npm run preview` to inspect dist locally. GitHub Actions runs the checks on pushes and pull requests. See [test evidence](TESTING.md) for local versions and browser options.
 
 ## Reading guide
 

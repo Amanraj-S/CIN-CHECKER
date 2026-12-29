@@ -28,4 +28,15 @@ Each row is a suite to expand into dated individual cases. Actual result, execut
 |T07 performance|Reference laptop and production preview|Follow security-performance protocol at 100/1k/10k. Include duplicate-heavy filtering, CSV, slow and failed network. Compare Lighthouse and timing goals.|
 |T08 release|Approved deployment only|Signed-out Chromium, Firefox and WebKit plus physical phone. Check HTTPS, assets, console, local validation and configured sandbox fallback.|
 
-Planned commands after setup only: npm ci, npm run lint, npm run typecheck, npm run test, npm run test:coverage, npm run test:e2e, npm run build and npm audit. Run regressions for each fix and repeat on a clean checkout. Keep genuine sandbox tests separate from GitHub Actions.
+## Module 02
+
+2026-12-29 on Windows, Node 25.2.0, npm 11.6.2. See [setup commands](README.md). GitHub Actions targets Node 24 on Linux. These tests exercise the preview only.
+
+|ID and area|Preconditions and input|Steps and expected outcome|Actual evidence|Status|
+|---|---|---|---|---|
+|P1 installation|Locked packages and registry access|Run npm ci --ignore-scripts, npm ls --depth=0 and npm audit. Expect resolved packages and zero findings|Clean install, dependency list succeeded and audit reported zero vulnerabilities|PASS|
+|P2 code quality|Project source and configs|Run lint, typecheck and production build. Expect clean exit and generated assets|All succeeded. Vite reported 70.79 kB JS and 2.58 kB CSS gzipped|PASS|
+|P3 components|jsdom, tests/preview.test.tsx|Toggle twice and try busy and disabled buttons. Expect correct state and blocked clicks|3/3 passed in Vitest and coverage rerun. 60% lines, 81.81% branches including main.tsx in scope|PASS|
+|P4 browser|Built assets, tests/e2e/design.spec.ts at 320, 768 and 1440px|Check purple background, Tab focus outline, Enter and Space disclosure and document width|3/3 Edge and 3/3 Chromium passed after browser installation and B01 fix|PASS|
+
+Initial Chromium launch failed before any page assertions because the browser executable was missing. Install the headless shell as documented. For Edge on Windows PowerShell set `$env:PW_CHANNEL='msedge'` in a fresh terminal before running the browser command. Run regressions for each fix. Keep genuine sandbox tests separate from GitHub Actions.

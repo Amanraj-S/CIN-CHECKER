@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## Module 02 · 2026-12-29
+
+|ID|Problem and alternatives|Choice and benefit|Cost and follow-through|Basis|
+|---|---|---|---|---|
+|D10|Shared tokens or repeated colour literals|Accepted Tailwind theme variables and a native button to share keyboard behavior and visual states|Verify generated CSS and contrast on each real surface|Design notes and Playwright preview|
+|D11|Floating dependencies or locked installs|Accepted exact versions and npm ci with scripts disabled for reproducible builds and fewer install-time side effects|Review upgrades and recheck native bindings on Linux|package-lock.json and Module 02 build|
+|D12|Browser checks on dev server or production build|Accepted production preview to catch missing generated styles|Build before running Playwright|tests/e2e/design.spec.ts|
+
 D01–D09 recorded 2026-12-29. Status for each is accepted for planning, implementation pending. Evidence includes the owner brief and [research IDs](docs/research.md).
 
 |ID|Problem and alternatives|Choice and benefit|Cost and follow-through|Basis|

@@ -1,0 +1,28 @@
+@import 'tailwindcss' source(none);
+@source "./";
+
+@theme static {
+  --color-primary: #6d28d9;
+  --color-primary-hover: #5b21b6;
+  --color-accent: #8b5cf6;
+  --color-tint: #f5f3ff;
+  --color-canvas: #fafafc;
+  --color-surface: #ffffff;
+  --color-ink: #18181b;
+  --color-muted: #64748b;
+  --color-line: #e5e7eb;
+  --color-success: #15803d;
+  --color-error: #b91c1c;
+  --color-warning: #b45309;
+  --radius-panel: 0.75rem;
+}
+
+@layer base {
+  body {
+    @apply bg-canvas text-ink font-sans leading-normal;
+  }
+
+  :focus-visible {
+    @apply outline-2 outline-offset-4 outline-primary;
+  }
+}

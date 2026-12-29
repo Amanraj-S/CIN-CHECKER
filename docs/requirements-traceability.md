@@ -1,5 +1,7 @@
 # Assignment coverage
 
+Module 02 provides initial tooling evidence in [P1–P4](../TESTING.md). The preview exercises the shared button and layout at three widths. M09 and E05 still need checks on the completed application.
+
 All rows are **planned / NOT RUN**. Paths are proposed components in the [architecture](architecture.md). Evidence below supports design only. See [test groups](../TESTING.md). Replace with execution evidence as implementation lands.
 
 |Mandatory ID|User requirement|Component and file|Test and verification|Design evidence and limitation|

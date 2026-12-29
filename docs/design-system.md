@@ -1,5 +1,7 @@
 # Interface direction
 
+Module 02 implements the palette in [theme.css](../src/theme.css). The reusable [Button](../src/components/Button.tsx) supports disabled and busy states, a 44px minimum height at default text size and a reduced-motion spinner. Keep a meaningful label while busy. The [preview](../src/DesignPreview.tsx) demonstrates the disclosure and text statuses. The checker layout below is planned.
+
 The [FileSure homepage](https://www.filesure.in/) places a short headline above a search field, entity choices, a direct Search button and sample links. Its [sample report](https://www.filesure.in/samples/reports/deloitte.pdf#page=18) shows purple branding. The page text was readable but a challenge page prevented stylesheet inspection. Exact colors, font, radii, button geometry and spacing remain unverified. No confirmed token differences. The following are independent design choices based on the brief.
 
 |Role|Proposed value|
