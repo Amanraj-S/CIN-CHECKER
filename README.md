@@ -1,6 +1,6 @@
 # CIN Checker
 
-**Module 04 · Validation tests and coverage** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
+**Module 05 · Responsive homepage and local input** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
 
 A finance professional with a mixed list of Indian company and LLP identifiers should be able to find errors, see the original line and understand what each number encodes. The planned public page requires no login.
 
@@ -23,7 +23,11 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Open the local link Vite prints. Press Tab and Enter to show the palette and Space to hide it. The preview runs without credentials. The input screen is scheduled for Module 05.
+Open the local link Vite prints. Choose **Try sample data**, then **Check IDs**. Expect three valid entries and one invalid entry on line 4. Edit the last line to AAA-1234 and check again. Clear resets the form. Open **Format guide** for field meanings and batch limits.
+
+The page gives totals and the first error, or the first warning if every format passes. Module 06 will add detailed results. The line counter includes blanks and the checker skips them. All checks run in memory without credentials.
+
+[Desktop screenshot](docs/homepage.png) · [Phone screenshot](docs/homepage-mobile.png)
 
 ### Review the validation engine
 
@@ -40,7 +44,7 @@ console.log(batch.total, batch.valid, batch.invalid, batch.duplicates) // 3 2 1 
 
 The second result points to line 1. The last explains the missing separator. A valid shape may carry warnings for unfamiliar codes. Registration requires separate evidence. Split pastes exceeding 20,000 nonblank rows or 2,000,000 UTF-16 code units before calling the batch parser. See [limits and field meanings](docs/validation-rules.md).
 
-React and strict TypeScript power the preview. Vite builds the page, Tailwind supplies styles and Lucide provides icons. See the [architecture](docs/architecture.md) for future modules.
+React and strict TypeScript power the homepage. Vite builds the page, Tailwind supplies styles and Lucide provides icons. See the [architecture](docs/architecture.md) for future modules.
 
 ## Quality checks
 

@@ -1,5 +1,20 @@
 # Verification record
 
+## Module 05
+
+Executed 2026-12-29 on Windows with Node 25.2.0. Run npm run test:coverage, npm run build and npm run test:e2e. [Component tests](tests/input.test.tsx) and [Chromium tests](tests/e2e/design.spec.ts) replace the retired palette interactions. Shared button checks remain.
+
+|ID and area|Preconditions and input|Steps and expectation|Actual|Status|
+|---|---|---|---|---|
+|H1 input|Empty, spaces, lowercase LLPIN|Submit, edit, check and clear. Expect focus, error recovery and reset|Feedback and value reset correctly|PASS|
+|H2 sample|Existing text and mixed sample|Cancel and accept replacement. Check totals and first failing line|Original retained on cancel. Three valid, one invalid on line 4|PASS|
+|H3 safety|20,001 nonblank lines, unknown state and markup|Submit and correct overflow. Verify warning, line count and inert text|Kept full value, recovered and reported physical line 3 for markup|PASS|
+|H4 responsive|Chromium at 320×568, 768×800, 1440×800|Tab to guide, open and dismiss, load sample, submit and clear. Check focus, button visibility and page width|3/3 passed. Reviewed rendered pages at 320, 768 and 1200px|PASS|
+|H5 bulk paste|Two surrounding IDs and selected text|Dispatch a plain-text ClipboardEvent with 9,998 CRLF-separated IDs. Check count, submit, clear and observe network after load|10,000 valid, zero invalid, no requests. Simulated clipboard event|PASS|
+|H6 browser insertion|Initial 10,000-row automated fill|Use locator.fill to populate the textarea within the test timeout|30-second timeout before validation. See B03 for the paste mitigation|FAIL|
+
+Final suite passed 103 Vitest cases and four Playwright cases. H6 documents the separate initial fill experiment. TypeScript, ESLint, production build and Prettier passed. V8 measured 89.51% lines and 96% branches overall. The browser suite exercises dialog and paste behavior outside V8 unit coverage. Real phone keyboards, clipboard undo, full screen-reader review and the integrated results dashboard remain untested.
+
 ## Module 04
 
 Executed on 2026-12-29, Windows, Node 25.2.0 and Vitest 4.1.12. Run `npm test -- tests/cin.test.ts tests/llpin.test.ts tests/batch.test.ts` for the 79 new cases. Each parameterized input counts once. Code combinations are synthetic format fixtures. Actual identifiers in the original engine suite are documented in [research](docs/research.md).

@@ -1,5 +1,9 @@
 # Defect register
 
+## B03 · Module 05 · H5 · Medium · Paste mitigation verified in Chromium
+
+Playwright fill with 10,000 mixed lines timed out after 30 seconds before submission. Direct keyboard insertion also stalled during investigation. The delay occurred in Chromium text insertion. The underlying browser cause remains unresolved. For large plain-text paste events the form now replaces the selected range in one operation. A simulated paste into existing text produced the expected 10,000 valid rows, followed by a successful clear. The original automated fill path bypasses paste and remains a limitation. Verify real clipboard and undo behavior during device testing.
+
 ## B02 · Module 04 · Medium · Resolved
 
 In Q1, replace the first four characters of the assignment CIN with ABC- to produce ABC-10MH1973PLC019786. The classifier chose the LLPIN prefix rule first and reported length and serial problems. The remaining CIN fields still aligned, so the expected diagnostics were listing and industry. The classifier now gives 21-character inputs priority and the CIN parser checks every segment. Both versions reject the malformed input. The regression failed before the fix and passed in the full rerun. See [CIN tests](tests/cin.test.ts).

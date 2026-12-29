@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## Module 05 · 2026-12-29
+
+|ID|Problem and alternatives|Choice and benefit|Cost and follow-through|Basis|
+|---|---|---|---|---|
+|D19|Automatic checks or explicit submission|Accepted local submission with totals and a first issue. Edits discard stale feedback|Full row inspection follows in Module 06|H1–H3|
+|D20|Render every number or a visible window|Accepted a 12-line moving gutter and a fixed-height textarea with horizontal scrolling inside the field|Keep both line heights aligned when changing typography|H4–H5|
+|D21|Browser editing or range replacement for large pastes|Accepted plain-text range replacement at 8,192 UTF-16 units as a provisional threshold after B03. Preserves surrounding text|Native undo may differ. Verify real clipboard behavior on additional devices|B03, H5|
+
 ## Module 04 · 2026-12-29
 
 |ID|Problem and alternatives|Choice and benefit|Cost and follow-through|Basis|

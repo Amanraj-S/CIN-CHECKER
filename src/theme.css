@@ -17,6 +17,22 @@
   --radius-panel: 0.75rem;
 }
 
+@layer components {
+  .action {
+    @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-medium enabled:cursor-pointer enabled:hover:text-primary-hover enabled:hover:underline enabled:active:text-ink disabled:cursor-not-allowed disabled:text-muted;
+  }
+  .editor {
+    height: clamp(8rem, 24vh, 14rem);
+  }
+  .editor textarea:focus-visible {
+    outline: none;
+  }
+  .editor:focus-within {
+    outline: 2px solid var(--color-primary);
+    outline-offset: -2px;
+  }
+}
+
 @layer base {
   body {
     @apply bg-canvas text-ink font-sans leading-normal;

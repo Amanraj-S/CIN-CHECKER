@@ -1,12 +1,12 @@
 import { StrictMode } from 'react'
 import { createRoot } from 'react-dom/client'
-import { DesignPreview } from './DesignPreview'
+import { App } from './App'
 import './theme.css'
 
 const root = document.getElementById('root')
 if (!root) throw new Error('Missing application root')
 createRoot(root).render(
   <StrictMode>
-    <DesignPreview />
+    <App />
   </StrictMode>,
 )

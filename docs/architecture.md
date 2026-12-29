@@ -49,4 +49,8 @@ Registry starts at **not checked**. A click leads to **unsupported**, **configur
 
 ## Module 03 implementation
 
-The [batch entry points](../src/domain/batch.ts) share the normalization and routing logic for a single string and a multiline paste. Both parsers return a discriminated result defined in [types.ts](../src/domain/types.ts). The caller must retain the original input if the batch exceeds its [budget](validation-rules.md). The preview remains the current browser entry point. The engine has no React, network, storage or registry dependencies.
+The [batch entry points](../src/domain/batch.ts) share normalization and routing logic. Each row uses a discriminated result defined in [types.ts](../src/domain/types.ts). The engine has no React, network, storage or registry dependencies.
+
+## Module 05 implementation
+
+[App](../src/App.tsx) renders the format guide and [input form](../src/components/Input.tsx). On submission the form calls validateBatch, keeps totals and the first issue for display and releases the batch. Editing resets feedback. The textarea preserves the paste when it exceeds the [budget](validation-rules.md).

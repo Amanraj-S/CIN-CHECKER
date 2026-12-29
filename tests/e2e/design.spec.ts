@@ -2,19 +2,62 @@ import { test, expect } from '@playwright/test'
 
 for (const width of [320, 768, 1440]) {
   test(`keyboard and design tokens at ${width}px`, async ({ page }) => {
-    await page.setViewportSize({ width, height: 800 })
+    await page.setViewportSize({ width, height: width === 320 ? 568 : 800 })
     await page.goto('/')
-    const button = page.getByRole('button', { name: 'Show colours' })
+    const button = page.getByRole('button', { name: 'Check IDs' })
+    await expect(button).toBeInViewport({ ratio: 1 })
     await expect(button).toHaveCSS('background-color', 'rgb(109, 40, 217)')
     await page.keyboard.press('Tab')
-    await expect(button).toBeFocused()
-    await expect(button).toHaveCSS('outline-width', '2px')
+    const guide = page.getByRole('button', { name: 'Format guide' })
+    await expect(guide).toBeFocused()
+    await expect(guide).toHaveCSS('outline-width', '2px')
     await page.keyboard.press('Enter')
-    await expect(page.getByText('Success')).toBeVisible()
+    await expect(page.getByRole('dialog')).toBeVisible()
+    await page.keyboard.press('Escape')
+    await expect(guide).toBeFocused()
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Space')
+    await expect(page.getByRole('textbox')).toBeFocused()
+    await page.keyboard.press('Tab')
+    await page.keyboard.press('Tab')
+    await expect(button).toBeFocused()
+    await page.keyboard.press('Enter')
+    await expect(page.getByRole('status')).toContainText('Line 4')
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width)
-    await page.keyboard.press('Space')
-    await expect(button).toBeVisible()
+    await page.getByRole('button', { name: 'Clear' }).click()
+    await expect(page.getByRole('textbox')).toHaveValue('')
   })
 }
+
+test('checks a large mixed batch locally and resets feedback on edit', async ({
+  page,
+}) => {
+  await page.goto('/')
+  const requests: string[] = []
+  page.on('request', (request) => requests.push(request.url()))
+  const input = page.getByRole('textbox')
+  await input.fill('AAA-1234\nreplace\nL17110MH1973PLC019786')
+  await input.evaluate((area: HTMLTextAreaElement) => {
+    area.setSelectionRange(9, 16)
+    const clipboardData = new DataTransfer()
+    clipboardData.setData(
+      'text/plain',
+      'AAA-1234\r\nL17110MH1973PLC019786\r\n'.repeat(4999).trimEnd(),
+    )
+    area.dispatchEvent(
+      new ClipboardEvent('paste', {
+        clipboardData,
+        bubbles: true,
+        cancelable: true,
+      }),
+    )
+  })
+  await expect(page.getByText('10,000 lines')).toBeVisible()
+  await page.getByRole('button', { name: 'Check IDs' }).click()
+  await expect(page.getByRole('status')).toContainText('10000 valid, 0 invalid')
+  await page.getByRole('button', { name: 'Clear' }).click()
+  await expect(page.getByRole('status')).toBeEmpty()
+  expect(requests).toEqual([])
+})

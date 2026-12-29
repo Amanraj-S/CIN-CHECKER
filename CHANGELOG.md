@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 · Module 05
+
+- Replaced the palette preview with the responsive input page, keyboard-accessible format guide and local validation feedback.
+- Added numbered lines, protected sample replacement, clear, privacy copy and a large-paste handler.
+- Updated component and browser tests and captured desktop and mobile screenshots.
+
 ## 2026-12-29 · Module 04
 
 - Added 79 validation cases covering field boundaries, decoded labels, Unicode, calendar rollover, duplicates and resource limits.

@@ -1,5 +1,7 @@
 # Assignment coverage
 
+Module 05 connects [Input](../src/components/Input.tsx) to the engine. [H1–H5](../TESTING.md#module-05) cover M01, E02 and the input portion of M02, M03, M09 and E05. Complete results and device acceptance remain scheduled.
+
 Module 04 domain checks passed on 2026-12-29. [Q1–Q6](../TESTING.md#module-04) record inputs, expectations and results.
 
 |Requirements|Verified behavior|Evidence|Remaining review|
@@ -10,11 +12,11 @@ Module 04 domain checks passed on 2026-12-29. [Q1–Q6](../TESTING.md#module-04)
 
 Module 02 provides initial tooling evidence in [P1–P4](../TESTING.md). The preview exercises the shared button and layout at three widths. M09 and E05 still need checks on the completed application.
 
-Module 03 implements the domain portion of M01–M08 and E03. See [V1–V5](../TESTING.md) and [engine tests](../tests/domain.test.ts). User-facing acceptance and all remaining enhancements are planned / NOT RUN. Paths below identify implementation owners and future checks.
+Module 03 implements the domain portion of M01–M08 and E03. See [V1–V5](../TESTING.md) and [engine tests](../tests/domain.test.ts). Paths below identify implementation owners and future checks.
 
 |Mandatory ID|User requirement|Component and file|Test and verification|Design evidence and limitation|
 |---|---|---|---|---|
-|M01|Paste mixed lists one ID per line|Batch src/domain/batch.ts|T03 compare line numbers|V5 passed, UI pending|
+|M01|Paste mixed lists one ID per line|src/components/Input.tsx and src/domain/batch.ts|H2 H5 T03 compare line numbers|PASS for simulated paste and local totals|
 |M02|Identify valid and invalid formats|Rules src/domain/cin.ts and llpin.ts|T01 T02 fixture assertions|V1–V4 passed, domestic scope|
 |M03|Explain each error precisely|Details src/components/Details.tsx|T01 T02 T05 inspect field errors|V2 V4 passed, display pending|
 |M04|Company or LLP|Classifier src/domain/batch.ts|T02 T03 compare labels|V1 V4 passed, ambiguous rows unclassified|
@@ -28,7 +30,7 @@ Module 03 implements the domain portion of M01–M08 and E03. See [V1–V5](../T
 |Enhancement ID|Feature|Proposed file|Verification|Basis and limit|
 |---|---|---|---|---|
 |E01|Optional registry|api/registry.ts|T04 fixtures|F1, public permission unresolved|
-|E02|Sample, clear, counters, privacy|src/components/Input.tsx|T05 keyboard flow|Design notes, unrendered|
+|E02|Sample, clear, counters, privacy|src/components/Input.tsx|H1–H5|PASS in component and Chromium checks|
 |E03|Duplicates, search, filters, summary|src/components/Results.tsx|T03 T05 T07 counts|V5 passed for duplicates only|
 |E04|Copy and safe CSV|src/utils/export.ts|T05 T06 round-trip|Spreadsheet behavior varies|
 |E05|Security and accessibility|server/ and src/components/|T04 T05 T06 T07 audit|Controls proposed only|
