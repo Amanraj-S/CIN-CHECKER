@@ -1,5 +1,9 @@
 # Changelog
 
+## Module 11
+
+Added first-use recovery and clipboard browser journeys. Recorded the complete 11-test Chromium regression run in MODULE-11-TEST-SUMMARY.md.
+
 ## Module 10
 
 Improved results focus visibility, phone filter text size, card actions and pagination. Added a repeatable Chromium timing script and measured bulk processing and Lighthouse scores.

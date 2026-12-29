@@ -1,6 +1,6 @@
 # CIN Checker
 
-**Module 10 · Performance, responsive layout and accessibility** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
+**Module 11 · End-to-end journeys and regression checks** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
 
 Run `node scripts/benchmark.mjs` with Playwright Chromium installed to measure validation, filtering and CSV generation. See [browser timings](docs/security-performance.md#module-10) and [keyboard verification](TESTING.md#module-10).
 

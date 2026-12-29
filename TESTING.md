@@ -1,5 +1,11 @@
 # Verification record
 
+## Module 11
+
+The full Playwright run passed all 11 Chromium tests on 2026-12-29. It includes 320, 768 and 1440 pixel layouts, keyboard guide and result navigation, a 10,000-row batch, local-only validation, cross-page filtered CSV download, security headers, input recovery, clipboard copy and isolated registry failures.
+
+See the [Module 11 case summary](MODULE-11-TEST-SUMMARY.md) for the expected and observed result of each browser test.
+
 ## Module 10
 
 2026-12-29 · Windows · 146 Vitest checks and nine Chromium checks passed, zero failed or blocked on the final runs. TypeScript, production build, lint, formatting and asset scan passed. Offline npm audit reported zero known vulnerabilities in cached data.
