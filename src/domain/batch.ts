@@ -51,6 +51,8 @@ export function validateIdentifier(
   const issues: Issue[] = []
   const details = classify(normalized, currentYear, issues)
   const base = { raw, normalized, issues }
+  if (details && 'parts' in details)
+    return { ...base, valid: false, details: null, diagnosis: details }
   return details
     ? { ...base, valid: true, details }
     : { ...base, valid: false, details: null }
@@ -62,25 +64,52 @@ export function validateBatch(input: string, currentYear = yearInIndia()) {
       `Split the input into batches of at most ${limits.characters} characters. No rows were checked.`,
     )
   }
-  const rows: BatchRow[] = []
-  const firstLine = new Map<string, number>()
-  let valid = 0
-  let duplicates = 0
+  const records: Array<{ raw: string; line: number }> = []
   let line = 0
   // Iterate lazily so a paste of only line breaks cannot allocate millions of array entries.
   for (const [, raw] of input.matchAll(/([^\r\n]*)(?:\r\n|[\r\n]|$)/g)) {
     line++
     if (!raw?.trim()) continue
-    if (rows.length === limits.rows)
+    records.push({ raw, line })
+    if (records.length > limits.rows)
       throw new RangeError(
         `Split the input into batches of at most ${limits.rows.toLocaleString('en-US')} nonblank rows. No results were returned.`,
       )
-    const result = validateIdentifier(raw, currentYear)
-    const duplicateOf = firstLine.get(result.normalized) ?? null
-    if (duplicateOf === null) firstLine.set(result.normalized, line)
+  }
+  return validateRecords(records, currentYear)
+}
+
+export function validateRecords(
+  records: Array<{
+    raw: string
+    line: number
+    source?: { record: number; column: number; columnName: string }
+  }>,
+  currentYear = yearInIndia(),
+) {
+  if (records.length > limits.rows)
+    throw new RangeError(
+      `Check at most ${limits.rows.toLocaleString('en-US')} IDs at a time. No results were returned.`,
+    )
+  const rows: BatchRow[] = []
+  const firstLine = new Map<string, number>()
+  let valid = 0
+  let duplicates = 0
+  for (const record of records) {
+    const result = validateIdentifier(record.raw, currentYear)
+    const duplicateOf = result.normalized
+      ? (firstLine.get(result.normalized) ?? null)
+      : null
+    if (result.normalized && duplicateOf === null)
+      firstLine.set(result.normalized, record.line)
     else duplicates++
     if (result.valid) valid++
-    rows.push({ ...result, line, duplicateOf })
+    rows.push({
+      ...result,
+      line: record.line,
+      duplicateOf,
+      ...(record.source ? { source: record.source } : {}),
+    })
   }
   return {
     rows,

@@ -18,6 +18,7 @@
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
     "test:e2e": "playwright test",
+    "benchmark:csv": "node scripts/csv-benchmark.mjs",
     "security:audit": "npm run build && node scripts/security-audit.mjs"
   },
   "dependencies": {

@@ -2,18 +2,35 @@
 @source "./";
 
 @theme static {
-  --color-primary: #6d28d9;
-  --color-primary-hover: #5b21b6;
-  --color-accent: #8b5cf6;
-  --color-tint: #f5f3ff;
-  --color-canvas: #fafafc;
+  --color-primary: #913fa3;
+  --color-primary-hover: #702e80;
+  --color-accent: #ad5cba;
+  --color-tint: #f9f2fb;
+  --color-canvas: #ffffff;
   --color-surface: #ffffff;
-  --color-ink: #18181b;
-  --color-muted: #64748b;
-  --color-line: #e5e7eb;
+  --color-ink: #28182e;
+  --color-muted: #726078;
+  --color-line: #eaddec;
   --color-success: #15803d;
   --color-error: #b91c1c;
-  --color-warning: #b45309;
+  --color-warning: #773c83;
+  --color-slate-50: #fcf8fd;
+  --color-slate-200: #eaddec;
+  --color-slate-500: #726078;
+  --color-slate-600: #604e66;
+  --color-slate-700: #48334f;
+  --color-slate-800: #35223c;
+  --color-slate-950: #241229;
+  --color-violet-200: #e5c8eb;
+  --color-amber-50: #faf3fc;
+  --color-amber-200: #ead1ef;
+  --color-amber-300: #d4a5de;
+  --color-amber-900: #673273;
+  --color-red-50: #fef2f2;
+  --color-red-200: #fecaca;
+  --color-red-300: #fca5a5;
+  --color-red-500: #dc2626;
+  --color-red-800: #991b1b;
   --radius-panel: 0.75rem;
 }
 

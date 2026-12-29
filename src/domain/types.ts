@@ -43,7 +43,19 @@ export type Decoded =
     }
   | { kind: 'LLPIN'; entity: 'LLP'; prefix: string; serial: string }
 
+// Parsed fragments are diagnostic evidence only. Registry checks require decoded details.
+export type Diagnosis = {
+  kind: 'LLPIN' | 'CIN'
+  parts: Partial<Record<Field, string>>
+  suggestion?: string
+}
+
 export type Result = { raw: string; normalized: string; issues: Issue[] } & (
-  { valid: true; details: Decoded } | { valid: false; details: null }
+  | { valid: true; details: Decoded }
+  | { valid: false; details: null; diagnosis?: Diagnosis }
 )
-export type BatchRow = Result & { line: number; duplicateOf: number | null }
+export type BatchRow = Result & {
+  line: number
+  duplicateOf: number | null
+  source?: { record: number; column: number; columnName: string }
+}

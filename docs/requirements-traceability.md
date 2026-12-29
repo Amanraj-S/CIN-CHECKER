@@ -1,5 +1,16 @@
 # Assignment coverage
 
+## Intelligent CSV Import
+
+|Requirement|Implementation and evidence|Status / remaining review|
+|---|---|---|
+|Local UTF-8 CSV parse with quoted values and supported separators|[csv-import.ts](../src/domain/csv-import.ts), CSV-22–CSV-29|Run outcomes recorded in [TESTING.md](../TESTING.md#intelligent-csv-import). Physical devices remain a separate review.|
+|Header and content based CIN/LLPIN column detection|[detectIdentifierColumns](../src/domain/csv-import.ts), CSV-01–CSV-19, CSV-45|Ranks are heuristics, not calibrated probabilities. Manual selection remains available.|
+|Headerless and complementary columns|CSV-10–CSV-15, CSV-48; [CSV import UI](../src/components/CsvImport.tsx)|Two-column import is explicit. Mixed rows are source-tagged.|
+|Shared validation and results|[validateRecords](../src/domain/batch.ts), CSV-20–CSV-21, CSV-41, CSV-46–CSV-50|Format rules are unchanged; registry remains click-only.|
+|File/privacy limits and safe exports|CSV-30–CSV-35, [safe export](../src/domain/csv.ts)|Browser code receives selected local file contents only. No backend upload.|
+|Responsive preview and existing input preservation|[CSV browser checks](../tests/e2e/csv-import.spec.ts), [component checks](../tests/csv-ui.test.tsx)|Results and physical device checks are recorded after execution.|
+
 Module 06 checks [R01–R05](../TESTING.md#module-06) cover M01–M09 at the local interface. [Module 08](../TESTING.md#module-08) covers E03 and E04 across pages.
 
 Module 05 connects [Input](../src/components/Input.tsx) to the engine. [H1–H5](../TESTING.md#module-05) cover M01, E02 and the input portion of M02, M03, M09 and E05. Complete results and device acceptance remain scheduled.

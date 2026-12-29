@@ -70,7 +70,11 @@ export function ResultTools({
               onChange={(e) => update({ ...filters, [key]: e.target.value })}
             >
               {options.map((option) => (
-                <option key={option}>{option}</option>
+                <option key={option} value={option}>
+                  {option === 'Valid' || option === 'Invalid'
+                    ? option + ' format'
+                    : option}
+                </option>
               ))}
             </select>
           </label>

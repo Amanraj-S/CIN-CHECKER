@@ -1,5 +1,16 @@
 # Engineering decisions
 
+## Intelligent CSV Import
+
+|Problem and alternatives|Choice and benefit|Cost and follow-through|
+|---|---|---|
+|CSV dependency unavailable in the locked offline workspace|Use a small pure TypeScript state-machine parser. It handles quoted fields and multiline records, and rejects malformed quoting without interpreting formulas.|Keep parser fixtures broad and replace it with a maintained package only when dependency access and review are available.|
+|Header-only or content-only matching|Score recognized header hints together with exact and near CIN/LLPIN shapes. Content remains the deciding evidence for generic and unknown headers.|Scores are explainable ranks, not probabilities. Keep close candidates manual and review false selections from real files.|
+|Separate CIN and LLPIN columns|Offer a two-column selection only when their headers and contents support complementary identifier families.|The user must opt in. Limit the resulting combined IDs to the existing 10,000-row batch ceiling.|
+|CSV line numbers and empty cells|Use logical CSV record numbers and preserve missing values in populated rows through the existing validation function.|They are not physical file line numbers when quoted cells contain line breaks. |
+
+The score is `header points + exact share × 60 + up to 30 points for exact values + up to 8 for near-shaped values`. Strong means at least two exact values, at least 60% exact among non-empty values and score ≥60. Possible evidence is displayed but is never auto-selected. Strong candidates within 12 score points remain ambiguous. A CIN/LLPIN pair can be offered when the opposite family is supported by its header and at least one exact value; the user still checks the combined-import option. Previous/Current labels always require manual selection when both contain identifier evidence.
+
 ## Module 10
 
 Use a lowercase ASCII check before replacing letter runs. Most sample IDs arrive in uppercase. Keep the ASCII conversion rule for mixed input to avoid folding lookalike characters. Browser p95 stayed within the batch budget. Retain synchronous parsing, the existing duplicate map and the 25-row page size. The registry already bounds upstream requests at five seconds and aborts stale browser requests.

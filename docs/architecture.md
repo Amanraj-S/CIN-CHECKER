@@ -4,20 +4,22 @@ A static React page owns the input. One optional Vercel Function mediates sandbo
 
 ```mermaid
 flowchart TD
-  A[Paste one ID per line] --> B[Check IDs in browser]
-  B --> C[Pure TypeScript rules and reference tables]
-  C --> D[Rows with original line, fields and issues]
-  D --> E[Summary, filters and paged results]
-  E --> F[Local copy or CSV]
-  E --> G{Explicit Check Registry}
-  G -->|Unsupported| H[Explain limits and link to MCA]
-  G -->|One allowed ID| I[POST /api/registry]
-  I --> J{Limits, Zod, rules, allowlist, test key}
-  J -->|Denied| K[Safe status]
-  J -->|Allowed| L[FileSure company GET]
-  L --> M[Validate response and select fields]
-  M --> K
-  K --> N[Separate sandbox badge]
+  A[Paste IDs] --> B[Shared local validation]
+  C[Import CSV in browser] --> D[Parse and detect ID columns]
+  D --> B
+  B --> E[Pure TypeScript rules and reference tables]
+  E --> F[Rows with source record, fields and issues]
+  F --> G[Summary, filters and paged results]
+  G --> H[Local copy or safe CSV]
+  G --> I{Explicit Check Registry}
+  I -->|Unsupported| J[Explain limits and link to MCA]
+  I -->|One allowed ID| K[POST /api/registry]
+  K --> L{Limits, Zod, rules, allowlist, test key}
+  L -->|Denied| M[Safe status]
+  L -->|Allowed| N[FileSure company GET]
+  N --> O[Validate response and select fields]
+  O --> M
+  M --> P[Separate sandbox badge]
 ```
 
 ## Proposed tree and ownership
@@ -28,6 +30,7 @@ src/
   components/          input, summary, result table/cards, details
   domain/
     batch.ts           splitting, normalization and duplicate index
+    csv-import.ts      local quoted CSV parser, scoring, source-aware extraction
     cin.ts             positional checks
     llpin.ts           letter, separator and number checks
     reference.ts       dated aliases and ownership labels

@@ -1,5 +1,9 @@
 # Defect register
 
+## B07 · Intelligent CSV Import · Resolved
+
+The first test run exposed two edge cases: previous/current CIN columns with one record were not marked ambiguous, and the parser counted a header against the 10,000 data-record budget. Detection now requires manual choice for historical pairs, and the file reader allows one header while the UI enforces the data-record limit. CSV-13, CSV-15, CSV-32 and CSV-33 cover the regressions. Final status is based on the last test run recorded in TESTING.md.
+
 ## B06 · Module 10 · Resolved
 
 With multiple pages of results, axe flagged the abbreviated previous-page label in the 320px view. Use Previous with a visually hidden page suffix, allow wrapping and hide the decorative arrow on narrow screens. The expanded results scan passed after rebuilding. Keyboard pagination reached page 400 and returned to page 399.

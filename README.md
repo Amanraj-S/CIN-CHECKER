@@ -24,6 +24,16 @@ After **Check IDs**, search by partial ID, state, listing or company type. Combi
 
 **Export CSV** downloads all matching rows across pages in input order. **Reset filters** restores the full batch for export. The file includes local format checks and decoded fields. Import number codes and serials as text to keep leading zeros. Formula-like cells receive a protective apostrophe.
 
+## Import a CSV
+
+Choose **Import CSV** to drop or browse for a `.csv` file. The file is read locally in your browser and is never uploaded. UTF-8 comma, semicolon and tab-separated files are supported, including quoted commas, escaped quotes, BOMs and line breaks inside quoted cells. Download the sample file to see the expected shape.
+
+Files are limited to 5 MB, 10,000 data records, 100 columns and 20,000 characters per cell. Blank records are skipped and counted. Missing IDs in otherwise populated rows stay in the results as invalid entries. Headered and headerless files are supported; check **First row contains column headers** if the suggestion is wrong. The preview uses CSV record numbers, so a quoted cell with embedded line breaks does not change the displayed record number.
+
+The detector scores normalized header hints together with CIN/LLPIN structural matches across the column. A single weak coincidence cannot select a column. Close matches and separate CIN/LLPIN columns require an explicit choice. If uncertain, choose the identification column yourself. Existing format rules, filters, duplicate handling and safe result export apply to imported IDs too. CSV import does not start a FileSure lookup.
+
+Detection ranks are deterministic hints, not probabilities: recognized CIN/LLPIN headers add 35 points, generic ID headers add 12, exact values add up to 10 each (three counted), the exact-value share adds up to 60, and near-shaped malformed values add up to 8. A column is strong only with at least two exact IDs, at least 60% exact among non-empty cells and a score of 60 or more. One matching value alone cannot make a strong column. The best strong column is selected only when there is no close tie; candidates within 12 points, and Previous/Current CIN pairs, require a manual choice. Unknown text headers suggested by the following rows require confirmation before the first record is excluded.
+
 ## Review locally
 
 Use Node.js 24 LTS with npm. From the repository root run these commands in order.

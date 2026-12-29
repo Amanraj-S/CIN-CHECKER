@@ -1,5 +1,9 @@
 # Changelog
 
+## Intelligent CSV Import
+
+Added local CSV upload with comma, semicolon and tab parsing, a five-record preview, headerless support, mixed and complementary CIN/LLPIN detection, manual column choice, missing-cell preservation and CSV source metadata in results and exports. Added file and record safeguards without changing CIN or LLPIN validation rules.
+
 ## Module 11
 
 Added first-use recovery and clipboard browser journeys. Recorded the complete 11-test Chromium regression run in MODULE-11-TEST-SUMMARY.md.

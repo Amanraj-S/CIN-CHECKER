@@ -1,5 +1,19 @@
 # Security controls
 
+## Intelligent CSV Import
+
+Measured in local Chrome 159.0.8154.113 on Windows with Node 25.2.0. `npm run benchmark:csv` builds the parser separately, warms each case four times, then records 20 timings for parse + column detection + shared validation. The synthetic file has five columns (serial, illustrative name, ID, city and status), mixed CIN/LLPIN/invalid content, and either all distinct IDs or ten repeating IDs. Timings are milliseconds.
+
+|Records|Distinct IDs median / p95 / max|Ten repeating IDs median / p95 / max|
+|---|---|---|
+|100|1.60 / 3.10 / 3.30|1.15 / 2.20 / 2.60|
+|1,000|10.45 / 11.60 / 12.20|9.05 / 10.90 / 11.00|
+|10,000|97.05 / 111.30 / 143.60|94.20 / 107.80 / 108.50|
+
+The measured end-to-end local processing stayed below the existing 1-second p95 target for 10,000 IDs. The test data did not reach the 5 MB file-size limit, and the benchmark does not measure slow storage, memory pressure, physical phones or assistive technology. The parser caps the file at 5 MB, columns at 100 and cells at 20,000 characters. It does not use a Web Worker because this run did not show a need for one.
+
+CSV text stays in the page. Parsing, column scoring, validation and result export make no file-upload request. The parser treats formulas and HTML as text. React renders imported values as text, and the existing exporter still neutralizes formula-like cells. No raw CSV is written to logs or browser storage. The deterministic score is documented in [README](../README.md#import-a-csv) and [DECISIONS](../DECISIONS.md).
+
 ## Module 10
 
 Windows reference laptop, Intel Core i5-13420H, 16 GiB, Balanced plan, Node 25.2, Chromium 161.0.8219.4. Module 10 working tree based on 0cddb89. Run node scripts/benchmark.mjs after installing Playwright Chromium. Vite bundles three domain modules in memory. Each browser measurement uses four warmups and 20 observations in milliseconds. The script rotates a private company, LLP and malformed company and verifies counts. Repetition cycles through ten IDs.

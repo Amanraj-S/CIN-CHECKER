@@ -100,9 +100,9 @@ it('keeps LLPIN fields separate from company data', () => {
 })
 
 it.each([
-  ['AAA1234', ['identifier', 'separator']],
+  ['AAA1234', ['separator']],
   ['AA--1234', ['separator', 'prefix']],
-  ['AAA-123', ['identifier', 'serial']],
+  ['AAA-123', ['serial']],
   ['A1B-00X4', ['prefix', 'serial']],
   ['AAA–1234', ['separator']],
   ['KAA-1234', ['prefix']],

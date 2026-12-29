@@ -16,7 +16,16 @@ for (const width of [320, 768, 1440]) {
     await page.keyboard.press('Escape')
     await expect(guide).toBeFocused()
     await page.keyboard.press('Tab')
+    await expect(page.getByRole('tab', { name: 'Paste IDs' })).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('tab', { name: 'Import CSV' })).toBeFocused()
+    await page.keyboard.press('Shift+Tab')
     await page.keyboard.press('Space')
+    await page.keyboard.press('Tab')
+    await expect(
+      page.getByRole('button', { name: 'Try sample data' }),
+    ).toBeFocused()
+    await page.keyboard.press('Tab')
     await expect(page.getByRole('textbox')).toBeFocused()
     await page.keyboard.press('Tab')
     await page.keyboard.press('Tab')
