@@ -1,0 +1,48 @@
+# Proposed architecture
+
+A static React page owns the input. One optional Vercel Function mediates sandbox access. No application database, account system or background sync.
+
+```mermaid
+flowchart TD
+  A[Paste one ID per line] --> B[Check IDs in browser]
+  B --> C[Pure TypeScript rules and reference tables]
+  C --> D[Rows with original line, fields and issues]
+  D --> E[Summary, filters and paged results]
+  E --> F[Local copy or CSV]
+  E --> G{Explicit Check Registry}
+  G -->|Unsupported| H[Explain limits and link to MCA]
+  G -->|One allowed ID| I[POST /api/registry]
+  I --> J{Limits, Zod, rules, allowlist, test key}
+  J -->|Denied| K[Safe status]
+  J -->|Allowed| L[FileSure company GET]
+  L --> M[Validate response and select fields]
+  M --> K
+  K --> N[Separate sandbox badge]
+```
+
+## Proposed tree and ownership
+
+```text
+src/
+  app/                 composition, batch state and cancellation
+  components/          input, summary, result table/cards, details
+  domain/
+    batch.ts           splitting, normalization and duplicate index
+    cin.ts             positional checks
+    llpin.ts           letter, separator and number checks
+    reference.ts       dated aliases and ownership labels
+    types.ts           result and issue types
+  registry/            browser client and status display
+  utils/               export, search and clipboard
+shared/                safe registry contract and sample IDs
+api/registry.ts        Vercel HTTP entry
+server/                secrets, quotas, upstream client and schemas
+tests/                 unit, component, server fixtures and e2e
+.github/workflows/     credential-free CI
+```
+
+Domain code imports neither React nor server configuration. Both runtimes call the same parser. Shared files contain no secrets. The function validates a strict JSON object with one id string. Reject arrays, extra fields and invalid IDs. The response contains a status and optional validated display fields only.
+
+Keep the raw batch in memory. Derive totals from all rows, filtered counts from matches and render one page. Key rows by batch revision and line. Editing invalidates prior results, aborts requests and ignores late completions. Coalesce repeated lookups per normalized ID within that revision.
+
+Registry starts at **not checked**. A click leads to **unsupported**, **configuration unavailable** or **checking**. Terminal outcomes include **sandbox record found**, **record not found**, **unsupported**, **rate limited**, **request timeout**, **configuration unavailable** and **service unavailable**. Only a new user action retries. See [provider mapping](research.md). Local results remain usable in every state.

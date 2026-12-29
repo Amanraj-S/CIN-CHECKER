@@ -1,0 +1,21 @@
+# Controls to implement and verify
+
+All items are planned except repository ignore rules. No security audit or benchmark yet.
+
+|Risk|Proposed control|Verification|
+|---|---|---|
+|Unintended disclosure|Keep input in memory, no analytics payload, URL parameters, persistence or raw logs. Send one explicit selection only. Disable response caching.|Inspect network, browser storage, URL and platform logs.|
+|Paid usage or proxy abuse|Server-only FILESURE_API_KEY in Vercel secret settings. Placeholder only in future .env.example. No VITE_ secrets. Permit test prefix only and verify mode during private setup. Fixed HTTPS host, GET path, encoded sample and no redirects.|Inject synthetic live/unknown keys and assert zero outbound calls. Check built files and source maps.|
+|Resource exhaustion|Accept same-origin JSON POST only, enforce 1 KiB streamed body ceiling before strict Zod parsing. Validate actual bytes even without Content-Length. Use shared edge quotas per trusted client and per deployment plus bounded upstream concurrency. Fail closed if controls missing.|Exercise oversize, chunked and parallel calls across instances. Confirm Vercel plan supports required controls before enabling.|
+|Bad upstream|Bound response size, abort at 5 s, validate schema and ID, expose minimal data. Use generic errors and no stack traces.|Test corrupt, wrong-ID, slow, null and denied responses.|
+|Script injection|Render plain text via React. No HTML injection. Plan same-origin CSP for script, style and connect, deny objects, base changes and framing. Set nosniff, no-referrer, restrictive Permissions-Policy and HTTPS transport policy after domain review.|Test hostile rows, production headers and blocked external scripts.|
+|Spreadsheet formulas|Quote and escape every CSV cell. Neutralize formula prefixes including =, +, -, @ and leading control characters after whitespace checks. Preserve raw text inside the app.|Open adversarial fixtures in supported spreadsheet clients. Verify zeros and re-import behavior.|
+|Supply chain|Lock versions, review lifecycle scripts and audit before release. No real secrets in CI.|Clean install, dependency audit, staged diff and artifact scan.|
+
+See [OWASP CSV guidance](https://owasp.org/www-community/attacks/CSV_Injection) and [API resource limits](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/). Ignore patterns do not protect already tracked files. A test prefix alone cannot authenticate a key. Platform logs and public display rights require separate verification.
+
+## Measurement protocol
+
+Aim for linear parsing with a Map, one pass over matches per filter change, paged rendering and deferred export. Measure a production build with performance.now around parsing alone, separate from paint. Warm up, then record median, p95 and max over 20 runs for mixed and duplicate-heavy batches. Target p95 below 50 ms for 100, 150 ms for 1,000 and 1 s for 10,000. Record laptop CPU, RAM, OS, browser, power mode, commit and fixture mix. Also measure filter and CSV latency, long lines and cancellation. Consider a worker only after observed blocking.
+
+Run mobile and desktop Lighthouse three times on a production preview. Record median performance (goal ≥90), accessibility (≥95) and LCP (under 2.5 s), bundle transfer and throttling settings. Lab measurements cannot establish field performance.
