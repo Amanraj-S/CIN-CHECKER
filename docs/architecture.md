@@ -41,7 +41,7 @@ tests/                 unit, component, server fixtures and e2e
 .github/workflows/     credential-free CI
 ```
 
-Domain code imports neither React nor server configuration. Both runtimes call the same parser. Shared files contain no secrets. The function validates a strict JSON object with one id string. Reject arrays, extra fields and invalid IDs. The response contains a status and optional validated display fields only.
+Domain code imports neither React nor server configuration. The browser parses batches. The server accepts only two exact normalized sample IDs. Shared files contain no secrets. The function validates a strict JSON object with one id string. Reject arrays, extra fields and invalid IDs. The response contains a status and optional validated display fields only.
 
 Keep the raw batch in memory. Derive totals from all rows, filtered counts from matches and render one page. Key rows by batch revision and line. Editing invalidates prior results, aborts requests and ignores late completions. Coalesce repeated lookups per normalized ID within that revision.
 
@@ -54,3 +54,9 @@ The [batch entry points](../src/domain/batch.ts) share normalization and routing
 ## Module 06 implementation
 
 [App](../src/App.tsx) holds the latest successful batch. [Input](../src/components/Input.tsx) validates once on submission, reports the first issue and drops the prior batch on edits. [Results](../src/components/Results.tsx) reads totals from the batch and renders a slice of 25 records. The page selector reaches any of 400 pages. Each visible row manages its own disclosure and clipboard feedback. [Details](../src/components/Details.tsx) renders untrusted strings as text. Source lines survive normalization. History lasts only for the current input.
+
+## Module 07 implementation
+
+[RegistryProvider](../src/components/Registry.tsx) holds one in-flight request and shares results for duplicate IDs. Valid rows outside [the sample list](../shared/registry.ts) show an explanation immediately. The browser abandons a request after eight seconds. Clearing or editing unmounts the provider.
+
+The loopback [Vite middleware](../server/local.ts) and [Vercel function](../api/registry.ts) share a [request handler](../server/registry.ts). POST /api/registry accepts one JSON field named id. The server checks the allowlist before credentials, applies quotas and calls the fixed master data endpoint. It returns a state and, on success, a name and optional status. There is no shared result store.

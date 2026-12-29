@@ -1,5 +1,21 @@
 # Verification record
 
+## Module 07
+
+2026-12-29 · Windows · 131 Vitest and 6 Chromium checks passed, zero failed or blocked on final runs. One separate authenticated smoke test deferred to the owner. No genuine key or provider traffic. Public deployment excluded.
+
+|ID|Input or action|Expected|Observed|
+|---|---|---|---|
+|S01|[Server fixtures](tests/registry.test.ts) for both IDs and error codes|Only matched records and explicit absence displayed|PASS, unrelated fields and provider messages discarded|
+|S02|Invalid keys, extra fields, oversized streams, quota faults, timeout, throttling|Fail safely with no live usage|PASS, third simultaneous call and eleventh within one minute rejected|
+|S03|[Component fixtures](tests/registry-ui.test.tsx) including duplicate clicks|One request and consistent messages|PASS|
+|S04|[Chromium](tests/e2e/registry.spec.ts) with delayed synthetic response, clear, new batch, invalid local configuration|No automatic lookup or stale display, safe fallback|PASS after B05 fix|
+|S05|Local 10,000-row regression and widths 320, 768 and 1440|No batch transmission or page overflow|PASS|
+|S06|Owner follows [sandbox steps](README.md#test-filesure-locally) for both IDs|Compare names and available status with FileSure|NOT RUN by request|
+
+Coverage across the configured Vitest files was 87.64% statements, 90.30% branches, 80.59% functions and 88.57% lines. The Vite adapter ran separately in Chromium. Format, lint, strict type check and build passed. npm audit reported zero vulnerabilities. Built JS was 78.96 kB gzip. No server key variable, test prefix, upstream host or API key header found in dist.
+
+
 ## Module 06
 
 Executed 2026-12-29 on Windows with Vitest and Playwright Chromium. Run npm run test:coverage, npm run build and npm run test:e2e. Earlier 20,000-row evidence refers to the old limit.

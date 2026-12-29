@@ -11,7 +11,8 @@ import { validateBatch } from '../domain/batch'
 import { Button } from './Button'
 import type { Batch } from '../domain/batch'
 
-const examples = 'L17110MH1973PLC019786\nAAA-1234\nU22211PN1872PTC000006'
+import { samples } from '../../shared/registry'
+const examples = [...samples, 'U22211PN1872PTC000006'].join('\n')
 const sample = examples + '\nAAA1234'
 type Feedback = { kind: 'error' | 'success' | 'warning'; message: string }
 
@@ -211,7 +212,7 @@ export function Input({
             aria-hidden="true"
             className="shrink-0 text-primary"
           />
-          Your IDs stay in this browser.
+          Format checks stay in your browser.
         </p>
         <Button type="submit" className="w-full sm:w-44">
           <span>Check IDs</span>

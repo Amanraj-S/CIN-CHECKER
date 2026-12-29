@@ -1,3 +1,4 @@
+import { Registry } from './Registry'
 import type { BatchRow } from '../domain/types'
 
 export function Details({ row }: { row: BatchRow }) {
@@ -55,6 +56,7 @@ export function Details({ row }: { row: BatchRow }) {
           ))}
         </ul>
       )}
+      {row.valid && <Registry id={row.normalized} />}
       <div>
         Original input
         <pre className="mt-1 max-h-28 overflow-auto rounded-md bg-white px-2 py-1 text-sm">

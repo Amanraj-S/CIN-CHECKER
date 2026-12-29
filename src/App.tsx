@@ -2,6 +2,7 @@ import { useRef, useState } from 'react'
 import { BookOpen, Building2, FileCheck2, UsersRound, X } from 'lucide-react'
 import { Input } from './components/Input'
 import { limits } from './domain/batch'
+import { RegistryProvider } from './components/Registry'
 import { Results } from './components/Results'
 import type { Batch } from './domain/batch'
 
@@ -83,7 +84,9 @@ export function App() {
         </p>
         <Input onResults={setResults} />
         {results ? (
-          <Results batch={results} />
+          <RegistryProvider>
+            <Results batch={results} />
+          </RegistryProvider>
         ) : (
           <div className="mx-auto mt-6 flex w-fit max-w-full flex-col gap-x-12 gap-y-4 text-sm text-slate-600 sm:mt-8 sm:flex-row">
             <div className="flex items-center gap-3">

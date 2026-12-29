@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## Module 07 · 2026-12-29
+
+Use FileSure’s documented free examples for an optional demonstration. A government snapshot cannot prove current standing and the sandbox cannot check arbitrary IDs. Keep format results independent. One published sample per family limits exposure and avoids a discovery request. A new sample requires deliberate review of the public contract.
+
+Share one handler across local development and the [Vercel Web handler](https://vercel.com/docs/functions/functions-api-reference). The local path needs only a test key. Public operation requires independent permission and shared quotas. Accept only explicit NOT_FOUND on a validated 404 as absence. Discard unrelated fields and provider messages.
+
 ## Module 06 · 2026-12-29
 
 |ID|Problem and alternatives|Choice and benefit|Cost and follow-through|Basis|

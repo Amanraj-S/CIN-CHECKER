@@ -31,8 +31,8 @@ Module 03 implements the domain portion of M01–M08 and E03. See [V1–V5](../T
 
 |Enhancement ID|Feature|Proposed file|Verification|Basis and limit|
 |---|---|---|---|---|
-|E01|Optional registry|api/registry.ts|T04 fixtures|F1, public permission unresolved|
+|E01|Optional registry|api/registry.ts|[Module 07](../TESTING.md#module-07) fixtures and browser checks|F1, genuine lookup and public permission pending|
 |E02|Sample, clear, counters, privacy|src/components/Input.tsx|H1–H5|PASS in component and Chromium checks|
 |E03|Duplicates, search, filters, summary|src/components/Results.tsx|T03 T05 T07 counts|R01 passed for duplicate labels and totals|
 |E04|Copy and safe CSV|src/components/Results.tsx and planned export|R03 T06|Copy tested with stubs, export pending|
-|E05|Security and accessibility|server/ and src/components/|T04 T05 T06 T07 audit|Controls proposed only|
+|E05|Security and accessibility|server/ and src/components/|T04 T05 T06 T07 audit|Registry guards tested locally, site-wide review pending|

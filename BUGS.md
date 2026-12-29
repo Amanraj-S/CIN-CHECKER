@@ -1,5 +1,10 @@
 # Defect register
 
+## B05 · Module 07 · Low · Resolved
+
+Running the new browser suite while npm run dev was open at port 5173 stopped Playwright before the first test. Vite's project lock applied even on a separate port. The test server now uses its own cache, port, test mode and invalid key with the CLI lock bypass limited to this test process. All six Chromium checks passed alongside the existing development session.
+
+
 ## B04 · Module 06 · Medium · Resolved
 
 The unfinished dashboard called validateBatch for both summary and display, kept stale results on edits and rendered the full list. Reproduction by code inspection of the initial submission and edit handlers. The expected behavior is a single pass, immediate invalidation and bounded rendering. Input now shares one batch with App, clears it on edits and Results slices 25 records. R01 verifies edit reset and R05 verifies 25 visible rows for 10,000 IDs.

@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 · Module 07
+
+Added an optional FileSure sandbox action for two published IDs, server-only credentials, bounded requests, response validation, separate registry messages, an MCA link and isolated regression tests. Updated sample data and privacy copy. Public access remains disabled.
+
 ## 2026-12-29 · Module 06
 
 - Set the maximum to 10,000 nonblank IDs and revised over-limit guidance.

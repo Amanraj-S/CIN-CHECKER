@@ -24,7 +24,7 @@ for (const width of [320, 768, 1440]) {
     await page.keyboard.press('Enter')
     await expect(page.getByRole('status')).toContainText('Line 4')
     await page.getByRole('button', { name: 'Details for line 1' }).click()
-    await expect(page.getByText('019786', { exact: true })).toBeVisible()
+    await expect(page.getByText('056386', { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Details for line 2' }).click()
     await expect(page.getByText(/LLPINs contain/)).toBeVisible()
     expect(

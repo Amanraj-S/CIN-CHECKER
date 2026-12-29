@@ -1,11 +1,15 @@
 # Controls to implement and verify
 
-All items are planned except repository ignore rules. No security audit or benchmark yet.
+Module 07 implements the registry controls below. Site-wide hardening, cross-instance tests and deployment review remain open.
+
+The local adapter checks the loopback socket and Host. The handler compares Origin, rejects extra fields and requires a test prefix with UUID syntax. The upstream body limit is 2 MiB. Each process admits ten requests per rolling minute with two in flight and observes provider Retry-After locally. No persistent storage or automatic retries. Origin checks alone cannot prevent scripted abuse.
+
+Public access defaults off. Before setting FILESURE_PUBLIC_SANDBOX_ENABLED to true, obtain public display permission and test [Vercel Firewall SDK rules](https://vercel.com/docs/vercel-firewall/vercel-waf/rate-limiting-sdk) cin-client (client IP, ten/minute) and cin-shared (constant key sandbox, sixty/minute). Missing rules and errors block transport. Confirm plan, region scope, provider-wide limits and log redaction first. Per-process limits and regional counters cannot guarantee a worldwide ceiling. Keep disabled if these checks fail.
 
 |Risk|Proposed control|Verification|
 |---|---|---|
 |Unintended disclosure|Keep input in memory, no analytics payload, URL parameters, persistence or raw logs. Send one explicit selection only. Disable response caching.|Inspect network, browser storage, URL and platform logs.|
-|Paid usage or proxy abuse|Server-only FILESURE_API_KEY in Vercel secret settings. Placeholder only in future .env.example. No VITE_ secrets. Permit test prefix only and verify mode during private setup. Fixed HTTPS host, GET path, encoded sample and no redirects.|Inject synthetic live/unknown keys and assert zero outbound calls. Check built files and source maps.|
+|Paid usage or proxy abuse|Server-only FILESURE_API_KEY in Vercel secret settings. Placeholder only in .env.example. No VITE_ secrets. Permit test prefix only and verify mode during private setup. Fixed HTTPS host, GET path, encoded sample and no redirects.|Inject synthetic live/unknown keys and assert zero outbound calls. Check built files and source maps.|
 |Resource exhaustion|Accept same-origin JSON POST only, enforce 1 KiB streamed body ceiling before strict Zod parsing. Validate actual bytes even without Content-Length. Use shared edge quotas per trusted client and per deployment plus bounded upstream concurrency. Fail closed if controls missing.|Exercise oversize, chunked and parallel calls across instances. Confirm Vercel plan supports required controls before enabling.|
 |Bad upstream|Bound response size, abort at 5 s, validate schema and ID, expose minimal data. Use generic errors and no stack traces.|Test corrupt, wrong-ID, slow, null and denied responses.|
 |Script injection|Render plain text via React. No HTML injection. Plan same-origin CSP for script, style and connect, deny objects, base changes and framing. Set nosniff, no-referrer, restrictive Permissions-Policy and HTTPS transport policy after domain review.|Test hostile rows, production headers and blocked external scripts.|

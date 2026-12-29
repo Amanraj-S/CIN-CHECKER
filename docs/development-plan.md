@@ -1,6 +1,6 @@
 # Review gates
 
-Module 06 is the current review gate. Stop after each module for owner review. Each implementation module includes relevant tests, updated evidence, scoped diff, commit, push and remote verification.
+Module 07 is the current review gate. Stop after each module for owner review. Each implementation module includes relevant tests, updated evidence, scoped diff, commit, push and remote verification.
 
 |Module|Deliverable and exit evidence|
 |---|---|
@@ -10,7 +10,7 @@ Module 06 is the current review gate. Stop after each module for owner review. E
 |04|Extended edge cases and coverage report|
 |05|Responsive input and privacy UX|
 |06|Results, issue explanations and accessible details|
-|07|Serverless sandbox only after contract and permission checks, isolated fixtures first|
+|07|Local sandbox integration and guarded serverless endpoint. Public enablement pending permission and platform review|
 |08|Search, filter, duplicate presentation, safe copy and CSV|
 |09|Security controls, dependency and bundle audit|
 |10|Measured performance, mobile, keyboard and accessibility review|
