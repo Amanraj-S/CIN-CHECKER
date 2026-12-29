@@ -1,5 +1,9 @@
 # Changelog
 
+## Module 10
+
+Improved results focus visibility, phone filter text size, card actions and pagination. Added a repeatable Chromium timing script and measured bulk processing and Lighthouse scores.
+
 ## 2026-12-29 · Module 08
 
 Added result search, format and entity filters, three duplicate views and CSV download for all matching lines. Filtering returns to page one and preserves input order.

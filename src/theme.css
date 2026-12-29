@@ -58,7 +58,7 @@
       @apply col-start-2 row-start-1 justify-self-end;
     }
     .results .controls {
-      @apply justify-self-end;
+      @apply col-span-2 justify-self-end;
     }
     .results .issue {
       @apply mt-2;

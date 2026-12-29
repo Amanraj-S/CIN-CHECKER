@@ -26,7 +26,7 @@ Module 03 implements the domain portion of M01–M08 and E03. See [V1–V5](../T
 |M06|State where encoded|Mappings src/domain/reference.ts|T01 T02 cross-check aliases|V1 V2 passed, partial dictionary|
 |M07|Year where encoded|Year src/domain/cin.ts|T01 T02 clock boundaries|V1 V3 passed, plausibility only|
 |M08|Company type where encoded|Ownership src/domain/reference.ts|T01 T02 compare labels|V1 V2 passed, open dictionary|
-|M09|Bulk mobile and desktop use|Results src/components/Results.tsx|T05 T07 viewport and timing|R04 R05 passed in Chromium, physical devices pending|
+|M09|Bulk mobile and desktop use|Results src/components/Results.tsx|[Module 10](../TESTING.md#module-10)|Chromium widths and timing verified, physical devices pending|
 |M10|Public access without login|Page src/App.tsx and Vercel|T08 signed-out smoke|Module 14 authorization pending|
 
 |Enhancement ID|Feature|Proposed file|Verification|Basis and limit|

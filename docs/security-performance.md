@@ -1,5 +1,28 @@
 # Security controls
 
+## Module 10
+
+Windows reference laptop, Intel Core i5-13420H, 16 GiB, Balanced plan, Node 25.2, Chromium 161.0.8219.4. Module 10 working tree based on 0cddb89. Run node scripts/benchmark.mjs after installing Playwright Chromium. Vite bundles three domain modules in memory. Each browser measurement uses four warmups and 20 observations in milliseconds. The script rotates a private company, LLP and malformed company and verifies counts. Repetition cycles through ten IDs.
+
+|Rows|Distinct median / p95 / max|Repeated median / p95 / max|Validation target|
+|---|---|---|---|
+|100|0.50 / 0.90 / 1.90|0.35 / 0.60 / 0.80|50 ms|
+|1,000|2.80 / 3.60 / 3.90|2.40 / 3.20 / 3.70|150 ms|
+|10,000|19.90 / 27.00 / 27.10|13.25 / 23.10 / 25.00|1,000 ms|
+
+At 10,000 distinct IDs, filtering by aaa- took 2.70 / 3.30 / 5.20 ms and CSV generation took 40.65 / 54.10 / 55.70 ms. A single malformed line of two million letters took 5.60 / 7.70 / 7.70 ms. The earlier distinct 10k baseline was 17.55 / 25.30 / 26.30 ms. The variation gives insufficient evidence for a speedup. Rendering stays bounded at 25 rows. The final build measured 84,558 compressed asset bytes.
+
+### Lighthouse
+
+Lighthouse 13.9.1 against the production Vite preview homepage on loopback with Chromium's direct connection and HTTPS upgrades disabled for local HTTP. Three runs per default simulated mobile and desktop profile. Scores and LCP below are lab results.
+
+|Profile|Performance|Accessibility|LCP in ms|Median performance / accessibility / LCP|
+|---|---|---|---|---|
+|Mobile|92, 95, 97|100, 100, 100|769, 767, 760|95 / 100 / 767 ms|
+|Desktop|100, 100, 100|100, 100, 100|215, 213, 210|100 / 100 / 213 ms|
+
+All medians meet the 90 performance, 95 accessibility and 2.5 second LCP targets. Physical phone and field results require separate measurement.
+
 Module 07 implements the registry controls below. Site-wide hardening, cross-instance tests and deployment review remain open.
 
 The local adapter checks the loopback socket and Host. The handler compares Origin, rejects extra fields and requires a test prefix with a 48-character hexadecimal token. Only format-valid CINs and LLPINs are sent, after an explicit user click, to FileSure's fixed sandbox endpoint. FileSure determines sandbox membership. The upstream body limit is 2 MiB. Each process admits ten requests per rolling minute with two in flight and observes provider Retry-After locally. No persistent storage or automatic retries. Origin checks alone cannot prevent scripted abuse.

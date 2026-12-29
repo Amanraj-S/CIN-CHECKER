@@ -1,5 +1,9 @@
 # Defect register
 
+## B06 · Module 10 · Resolved
+
+With multiple pages of results, axe flagged the abbreviated previous-page label in the 320px view. Use Previous with a visually hidden page suffix, allow wrapping and hide the decorative arrow on narrow screens. The expanded results scan passed after rebuilding. Keyboard pagination reached page 400 and returned to page 399.
+
 ## B05 · Module 07 · Low · Resolved
 
 Running the new browser suite while npm run dev was open at port 5173 stopped Playwright before the first test. Vite's project lock applied even on a separate port. The test server now uses its own cache, port, test mode and invalid key with the CLI lock bypass limited to this test process. All six Chromium checks passed alongside the existing development session.

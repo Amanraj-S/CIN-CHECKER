@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## Module 10
+
+Use a lowercase ASCII check before replacing letter runs. Most sample IDs arrive in uppercase. Keep the ASCII conversion rule for mixed input to avoid folding lookalike characters. Browser p95 stayed within the batch budget. Retain synchronous parsing, the existing duplicate map and the 25-row page size. The registry already bounds upstream requests at five seconds and aborts stale browser requests.
+
+Show keyboard focus on the Results heading. Give mobile actions a full grid row, use 16px filter inputs on phones and wrap page controls where space runs out.
+
 ## Module 08
 
 Compute duplicate references from the whole batch before filtering. This keeps every repeat tied to its original line. Use one list for the match count, pagination and CSV so the download includes matches on later pages. Keep summary totals batch-wide.

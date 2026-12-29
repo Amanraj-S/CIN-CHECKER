@@ -40,7 +40,7 @@ export function ResultTools({
     }
   }
   const field =
-    'min-h-11 w-full min-w-0 rounded-lg border border-muted bg-white px-2 font-normal text-ink'
+    'min-h-11 w-full min-w-0 rounded-lg border border-muted bg-white px-2 text-base font-normal text-ink md:text-sm'
   return (
     <div className="mb-4 space-y-3 text-sm">
       <div className="grid gap-3 sm:grid-cols-3 md:grid-cols-[2fr_1fr_1fr_1.3fr]">

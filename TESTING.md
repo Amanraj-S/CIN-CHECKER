@@ -1,5 +1,18 @@
 # Verification record
 
+## Module 10
+
+2026-12-29 · Windows · 146 Vitest checks and nine Chromium checks passed, zero failed or blocked on the final runs. TypeScript, production build, lint, formatting and asset scan passed. Offline npm audit reported zero known vulnerabilities in cached data.
+
+|Case|Action|Observation|
+|---|---|---|
+|P10|Run node scripts/benchmark.mjs in Chromium|All six mixed batch cases passed their validation targets. See [measurements](docs/security-performance.md#module-10).|
+|R10|Run npm run test:e2e with one worker on a production build|320×568, 768×800 and 1440×800 fit the viewport with details expanded. Keyboard navigation opened and dismissed the guide, returned to its trigger, submitted samples, focused Results with a 2px outline and reached Edit IDs and search. Details controls measured at least 44px high.|
+|A10|Scan expanded results at 320px using axe-core WCAG 2.0 and 2.1 A and AA tags|The previous-page control triggered label-content-name-mismatch. After the B06 fix the same scan returned zero violations. Lighthouse scored the initial page separately.|
+|P11|Check the production preview at 320px using alternating AAA-0001 and U17110MH1973PTC000001 with a fresh document per size|From submit click through two animation frames, 100, 1,000 and 10,000 inputs took 93.7, 49.5 and 133.2 ms. Each rendered 25 rows at 320px document width. Single observations include rendering and scheduling. The first exceeded 50 ms including rendering.|
+
+P11 injected a native textarea input event before timing. A previous synthetic paste skipped smaller lists because the browser handles short pastes natively. Discarded those samples and required 25 rendered rows. Lighthouse scores preceded the pagination label fix. Physical devices and assistive technology sessions remain unverified.
+
 ## Module 08
 
 All eight Playwright checks passed in Chromium on the configured ports. The initial export test timed out matching a label containing select options. It now targets the accessible combobox name. An isolated rerun used a different port from the registry test's fixed URL. The final run used the standard configuration.

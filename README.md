@@ -1,6 +1,8 @@
 # CIN Checker
 
-**Module 08 · Search, filters, duplicates and CSV export** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
+**Module 10 · Performance, responsive layout and accessibility** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
+
+Run `node scripts/benchmark.mjs` with Playwright Chromium installed to measure validation, filtering and CSV generation. See [browser timings](docs/security-performance.md#module-10) and [keyboard verification](TESTING.md#module-10).
 
 A finance professional with a mixed list of Indian company and LLP identifiers should be able to find errors, see the original line and understand what each number encodes. The planned public page requires no login.
 

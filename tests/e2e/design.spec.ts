@@ -23,10 +23,24 @@ for (const width of [320, 768, 1440]) {
     await expect(button).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page.getByRole('status')).toContainText('Line 4')
+    const results = page.getByRole('heading', { name: /Results/ })
+    await expect(results).toBeFocused()
+    await expect(results).toHaveCSS('outline-width', '2px')
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('link', { name: 'Edit IDs' })).toBeFocused()
+    await page.keyboard.press('Tab')
+    await expect(page.getByRole('searchbox')).toBeFocused()
     await page.getByRole('button', { name: 'Details for line 1' }).click()
     await expect(page.getByText('056386', { exact: true })).toBeVisible()
     await page.getByRole('button', { name: 'Details for line 2' }).click()
     await expect(page.getByText(/LLPINs contain/)).toBeVisible()
+    const controls = page.getByRole('button', { name: 'Details for line 2' })
+    expect(
+      await controls.evaluate((button) => {
+        const box = button.getBoundingClientRect()
+        return box.left >= 0 && box.right <= innerWidth && box.height >= 44
+      }),
+    ).toBe(true)
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width)

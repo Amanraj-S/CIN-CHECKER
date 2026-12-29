@@ -156,7 +156,7 @@ export function Results({ batch }: { batch: Batch }) {
           ref={heading}
           tabIndex={-1}
           id="results-heading"
-          className="scroll-mt-4 text-2xl font-bold tracking-tight outline-none"
+          className="scroll-mt-4 text-2xl font-bold tracking-tight"
         >
           Results
           <span className="sr-only">
@@ -213,16 +213,19 @@ export function Results({ batch }: { batch: Batch }) {
       {pages > 1 && (
         <nav
           aria-label="Result pages"
-          className="mt-4 flex items-center justify-between gap-1 text-sm"
+          className="mt-4 flex flex-wrap items-center justify-between gap-1 text-sm"
         >
           <button
-            aria-label="Previous page"
             className="action px-2 text-primary"
             disabled={page === 1}
             onClick={() => changePage(page - 1)}
           >
-            <ChevronLeft size={18} />
-            Prev
+            <ChevronLeft
+              size={18}
+              aria-hidden="true"
+              className="hidden sm:block"
+            />
+            Previous<span className="sr-only"> page</span>
           </button>
           <label>
             Page{' '}

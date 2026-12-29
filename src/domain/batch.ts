@@ -44,9 +44,10 @@ export function validateIdentifier(
   currentYear = yearInIndia(),
 ): Result {
   // Uppercase ASCII only. Unicode case folding can turn a lookalike into a valid letter.
-  const normalized = raw
-    .trim()
-    .replace(/[a-z]+/g, (letters) => letters.toUpperCase())
+  const trimmed = raw.trim()
+  const normalized = /[a-z]/.test(trimmed)
+    ? trimmed.replace(/[a-z]+/g, (letters) => letters.toUpperCase())
+    : trimmed
   const issues: Issue[] = []
   const details = classify(normalized, currentYear, issues)
   const base = { raw, normalized, issues }
