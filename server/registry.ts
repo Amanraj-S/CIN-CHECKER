@@ -24,7 +24,7 @@ const problem = z.object({
   meta,
   error: z.object({ code: z.string(), message: z.string() }),
 })
-const testKey = /^fsk_test_[0-9a-f]{8}(?:-[0-9a-f]{4}){3}-[0-9a-f]{12}$/i
+const testKey = /^fsk_test_[0-9a-f]{48}$/i
 
 function reply(value: Failure | Match, http = 200, wait?: number) {
   return Response.json(typeof value === 'string' ? { state: value } : value, {

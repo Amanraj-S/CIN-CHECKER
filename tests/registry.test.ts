@@ -7,7 +7,7 @@ import { checkRateLimit } from '@vercel/firewall'
 
 vi.mock('@vercel/firewall', () => ({ checkRateLimit: vi.fn() }))
 // Synthetic fixtures only. No request leaves the test process.
-const key = ['fsk', 'test', crypto.randomUUID()].join('_')
+const key = 'fsk_test_' + 'a'.repeat(48)
 const meta = { requestId: 'test' }
 function fixture(id: string) {
   return {
@@ -87,6 +87,8 @@ it('blocks missing, malformed and live keys before transport', async () => {
     undefined,
     'bad',
     'fsk_test_',
+    'fsk_test_' + 'a'.repeat(47),
+    'fsk_test_' + 'a'.repeat(47) + 'g',
     key.replace('test', 'live'),
   ]) {
     expect(await (await handle(request(), invalid)).json()).toEqual({
@@ -94,6 +96,31 @@ it('blocks missing, malformed and live keys before transport', async () => {
     })
   }
   expect(send).not.toHaveBeenCalled()
+})
+it('completes the public endpoint flow with a sandbox key and valid provider fixture', async () => {
+  setup()
+  vi.stubEnv('FILESURE_API_KEY', key)
+  vi.stubEnv('FILESURE_PUBLIC_SANDBOX_ENABLED', 'true')
+  vi.mocked(checkRateLimit)
+    .mockResolvedValueOnce({ rateLimited: false })
+    .mockResolvedValueOnce({ rateLimited: false })
+  send.mockResolvedValue(Response.json(fixture(samples[0])))
+
+  const response = await endpoint.fetch(request())
+
+  expect(response.status).toBe(200)
+  expect(await response.json()).toEqual({
+    state: 'found',
+    name: 'Fixture',
+    status: 'Active',
+  })
+  expect(send).toHaveBeenCalledWith(
+    `https://api.filesure.in/v1/companies/${samples[0]}`,
+    expect.objectContaining({
+      headers: expect.objectContaining({ 'x-api-key': key }),
+      redirect: 'error',
+    }),
+  )
 })
 it.each([
   [401, 'INVALID_KEY', 'configuration'],
