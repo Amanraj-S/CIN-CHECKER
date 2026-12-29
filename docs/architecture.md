@@ -51,6 +51,6 @@ Registry starts at **not checked**. A click leads to **unsupported**, **configur
 
 The [batch entry points](../src/domain/batch.ts) share normalization and routing logic. Each row uses a discriminated result defined in [types.ts](../src/domain/types.ts). The engine has no React, network, storage or registry dependencies.
 
-## Module 05 implementation
+## Module 06 implementation
 
-[App](../src/App.tsx) renders the format guide and [input form](../src/components/Input.tsx). On submission the form calls validateBatch, keeps totals and the first issue for display and releases the batch. Editing resets feedback. The textarea preserves the paste when it exceeds the [budget](validation-rules.md).
+[App](../src/App.tsx) holds the latest successful batch. [Input](../src/components/Input.tsx) validates once on submission, reports the first issue and drops the prior batch on edits. [Results](../src/components/Results.tsx) reads totals from the batch and renders a slice of 25 records. The page selector reaches any of 400 pages. Each visible row manages its own disclosure and clipboard feedback. [Details](../src/components/Details.tsx) renders untrusted strings as text. Source lines survive normalization. History lasts only for the current input.

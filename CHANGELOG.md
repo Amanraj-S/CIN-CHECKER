@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 · Module 06
+
+- Set the maximum to 10,000 nonblank IDs and revised over-limit guidance.
+- Added paginated format results, mobile cards, original text, repeat markers, all issues, CIN and LLPIN details and individual copy.
+- Added dashboard tests and local screenshots.
+
 ## 2026-12-29 · Module 05
 
 - Replaced the palette preview with the responsive input page, keyboard-accessible format guide and local validation feedback.

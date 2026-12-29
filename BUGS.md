@@ -1,5 +1,9 @@
 # Defect register
 
+## B04 · Module 06 · Medium · Resolved
+
+The unfinished dashboard called validateBatch for both summary and display, kept stale results on edits and rendered the full list. Reproduction by code inspection of the initial submission and edit handlers. The expected behavior is a single pass, immediate invalidation and bounded rendering. Input now shares one batch with App, clears it on edits and Results slices 25 records. R01 verifies edit reset and R05 verifies 25 visible rows for 10,000 IDs.
+
 ## B03 · Module 05 · H5 · Medium · Paste mitigation verified in Chromium
 
 Playwright fill with 10,000 mixed lines timed out after 30 seconds before submission. Direct keyboard insertion also stalled during investigation. The delay occurred in Chromium text insertion. The underlying browser cause remains unresolved. For large plain-text paste events the form now replaces the selected range in one operation. A simulated paste into existing text produced the expected 10,000 valid rows, followed by a successful clear. The original automated fill path bypasses paste and remains a limitation. Verify real clipboard and undo behavior during device testing.

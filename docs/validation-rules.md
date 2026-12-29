@@ -6,7 +6,7 @@ Evidence IDs refer to the [research register](research.md). Distinguish invalid 
 
 ## Input and feedback
 
-1. validateBatch throws RangeError for over 2,000,000 UTF-16 code units or 20,000 nonblank rows. The caller must keep the paste for correction and show the error. These are provisional resource budgets following the local 10k measurements in TESTING.md. Each individual line is bounded by the paste budget. A wrong length produces an error with the full original value retained.
+1. validateBatch throws RangeError for over 2,000,000 UTF-16 code units or 10,000 nonblank rows. The caller must keep the paste for correction and show the error. The owner set the 10,000-ID maximum in Module 06. Blank lines are skipped and duplicate IDs consume one slot each. Each individual line is bounded by the paste budget. A wrong length produces an error with the full original value retained.
 2. Split CRLF, LF or CR as logical breaks. Keep one-based physical line numbers and raw text. Ignore empty trimmed lines. Prompt if no values remain.
 3. Trim outer whitespace and uppercase ASCII letters only. Show normalization. Keep interior spaces, Unicode lookalikes, punctuation and leading zeros intact. Compare normalized strings with a Map to mark repeats with their first line. Count every nonblank row once, including repeats.
 4. Route by shape. A hyphenated short token or three letters followed by four digits suggests an LLPIN. A long positional token suggests a CIN even with a bad first character. Give both patterns when ambiguous. Do not label an ambiguous failure as a known entity.

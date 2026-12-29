@@ -7,7 +7,9 @@ const indianYear = new Intl.DateTimeFormat('en-IN', {
   timeZone: 'Asia/Kolkata',
 })
 
-export const limits = { characters: 2_000_000, rows: 20_000 } as const
+export type Batch = ReturnType<typeof validateBatch>
+
+export const limits = { characters: 2_000_000, rows: 10_000 } as const
 
 function yearInIndia() {
   return Number(indianYear.format(new Date()))
@@ -70,7 +72,7 @@ export function validateBatch(input: string, currentYear = yearInIndia()) {
     if (!raw?.trim()) continue
     if (rows.length === limits.rows)
       throw new RangeError(
-        `Split the input into batches of at most ${limits.rows} nonblank rows. No results were returned.`,
+        `Split the input into batches of at most ${limits.rows.toLocaleString('en-US')} nonblank rows. No results were returned.`,
       )
     const result = validateIdentifier(raw, currentYear)
     const duplicateOf = firstLine.get(result.normalized) ?? null

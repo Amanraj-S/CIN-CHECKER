@@ -54,10 +54,10 @@ it('preserves user text until sample replacement is confirmed', () => {
 
 it('retains all text after a rejected batch and recovers', () => {
   const { input, edit, click, feedback } = setup()
-  const raw = '?\n'.repeat(20001)
+  const raw = '?\n'.repeat(10001)
   edit(raw)
   click('Check IDs')
-  expect(feedback.textContent).toContain('20000')
+  expect(feedback.textContent).toContain('10,000')
   expect(input.value === raw).toBe(true)
   edit('U00001ZZ2020PTC000001')
   click('Check IDs')

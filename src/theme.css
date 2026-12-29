@@ -18,6 +18,52 @@
 }
 
 @layer components {
+  .results {
+    @apply overflow-hidden rounded-xl bg-white shadow-sm;
+  }
+  .results th,
+  .results td {
+    @apply px-3 py-3;
+  }
+  .result-row {
+    @apply border-t border-line;
+  }
+  .results .controls {
+    @apply py-1;
+  }
+  .results .issue {
+    @apply pt-0;
+  }
+  @media (width < 48rem) {
+    .results {
+      @apply block overflow-visible bg-transparent shadow-none;
+    }
+    .results thead {
+      @apply sr-only;
+    }
+    .result-row {
+      @apply mb-3 block rounded-xl border border-line bg-white p-4;
+    }
+    .result-row tr {
+      @apply grid grid-cols-2 items-center gap-2;
+    }
+    .results td {
+      @apply min-w-0 p-0;
+    }
+    .results .id-cell,
+    .results .issue {
+      @apply col-span-2;
+    }
+    .result-row td:nth-child(4) {
+      @apply col-start-2 row-start-1 justify-self-end;
+    }
+    .results .controls {
+      @apply justify-self-end;
+    }
+    .results .issue {
+      @apply mt-2;
+    }
+  }
   .action {
     @apply inline-flex min-h-11 items-center gap-1.5 text-sm font-medium enabled:cursor-pointer enabled:hover:text-primary-hover enabled:hover:underline enabled:active:text-ink disabled:cursor-not-allowed disabled:text-muted;
   }

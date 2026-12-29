@@ -1,6 +1,6 @@
 # CIN Checker
 
-**Module 05 · Responsive homepage and local input** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
+**Module 06 · Local format results and detailed breakdowns** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
 
 A finance professional with a mixed list of Indian company and LLP identifiers should be able to find errors, see the original line and understand what each number encodes. The planned public page requires no login.
 
@@ -25,7 +25,9 @@ npm run dev
 
 Open the local link Vite prints. Choose **Try sample data**, then **Check IDs**. Expect three valid entries and one invalid entry on line 4. Edit the last line to AAA-1234 and check again. Clear resets the form. Open **Format guide** for field meanings and batch limits.
 
-The page gives totals and the first error, or the first warning if every format passes. Module 06 will add detailed results. The line counter includes blanks and the checker skips them. All checks run in memory without credentials.
+Check up to **10,000 nonblank IDs** per batch. Results show 25 rows at a time. Expand Details to see the original input, CIN fields or LLPIN limitations. Copy uses the normalized ID. Blank lines count toward line numbers. Repeats count toward totals and reference their first line. Editing clears results. Checks run in memory without credentials.
+
+[Desktop results](docs/results.png) · [Mobile results](docs/results-mobile.png)
 
 [Desktop screenshot](docs/homepage.png) · [Phone screenshot](docs/homepage-mobile.png)
 
@@ -42,7 +44,7 @@ const batch = validateBatch(' aaa-1234 \n\nAAA-1234\nAAA1234')
 console.log(batch.total, batch.valid, batch.invalid, batch.duplicates) // 3 2 1 1
 ```
 
-The second result points to line 1. The last explains the missing separator. A valid shape may carry warnings for unfamiliar codes. Registration requires separate evidence. Split pastes exceeding 20,000 nonblank rows or 2,000,000 UTF-16 code units before calling the batch parser. See [limits and field meanings](docs/validation-rules.md).
+The second result points to line 1. The last explains the missing separator. A valid shape may carry warnings for unfamiliar codes. Registration requires separate evidence. Split pastes exceeding 10,000 nonblank rows or 2,000,000 UTF-16 code units before calling the batch parser. See [limits and field meanings](docs/validation-rules.md).
 
 React and strict TypeScript power the homepage. Vite builds the page, Tailwind supplies styles and Lucide provides icons. See the [architecture](docs/architecture.md) for future modules.
 

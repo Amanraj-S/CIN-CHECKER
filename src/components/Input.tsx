@@ -9,12 +9,16 @@ import {
 } from 'lucide-react'
 import { validateBatch } from '../domain/batch'
 import { Button } from './Button'
+import type { Batch } from '../domain/batch'
 
 const examples = 'L17110MH1973PLC019786\nAAA-1234\nU22211PN1872PTC000006'
 const sample = examples + '\nAAA1234'
 type Feedback = { kind: 'error' | 'success' | 'warning'; message: string }
 
-function check(value: string): Feedback {
+function check(
+  value: string,
+  onResults: (batch: Batch | null) => void,
+): Feedback {
   if (!value.trim())
     return {
       kind: 'error',
@@ -22,6 +26,7 @@ function check(value: string): Feedback {
     }
   try {
     const batch = validateBatch(value)
+    onResults(batch)
     const first =
       batch.rows.find((row) => !row.valid) ??
       batch.rows.find((row) => row.issues.length)
@@ -46,7 +51,11 @@ function check(value: string): Feedback {
   }
 }
 
-export function Input() {
+export function Input({
+  onResults,
+}: {
+  onResults: (batch: Batch | null) => void
+}) {
   const [text, setText] = useState('')
   const [feedback, setFeedback] = useState<Feedback | null>(null)
   const field = useRef<HTMLTextAreaElement>(null)
@@ -60,6 +69,7 @@ export function Input() {
       count++
     setLines(count)
     setText(value)
+    onResults(null)
     setFeedback(null)
   }
 
@@ -83,9 +93,9 @@ export function Input() {
       className="mt-5 rounded-2xl border border-line bg-surface px-4 pt-2 pb-4 shadow-[0_4px_20px_#32165f08] sm:mt-9 sm:px-7 sm:pt-4 sm:pb-7"
       onSubmit={(event) => {
         event.preventDefault()
-        const result = check(text)
+        const result = check(text, onResults)
         setFeedback(result)
-        if (result.kind === 'error') field.current?.focus()
+        if (result.kind === 'error' && !text.trim()) field.current?.focus()
       }}
     >
       <div className="flex flex-wrap items-center justify-between gap-x-2">
@@ -114,7 +124,7 @@ export function Input() {
             className="pointer-events-none shrink-0 overflow-hidden border-r border-line bg-tint/60 py-3 text-center font-mono text-sm leading-7 whitespace-pre text-slate-600 sm:py-4"
             style={{ width: `max(2.5rem, ${String(lines).length + 2}ch)` }}
           >
-            {/* Render only the visible numbers, even for a 20,000-line paste. */}
+            {/* Render only the visible numbers, even for a 10,000-line paste. */}
             <div style={{ transform: `translateY(${firstLine - scroll}lh)` }}>
               {Array.from(
                 {

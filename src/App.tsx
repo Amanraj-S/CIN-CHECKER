@@ -1,7 +1,9 @@
-import { useRef } from 'react'
+import { useRef, useState } from 'react'
 import { BookOpen, Building2, FileCheck2, UsersRound, X } from 'lucide-react'
 import { Input } from './components/Input'
 import { limits } from './domain/batch'
+import { Results } from './components/Results'
+import type { Batch } from './domain/batch'
 
 function Guide() {
   const dialog = useRef<HTMLDialogElement>(null)
@@ -58,6 +60,7 @@ function Guide() {
 }
 
 export function App() {
+  const [results, setResults] = useState<Batch | null>(null)
   return (
     <div className="flex min-h-dvh flex-col">
       <header className="border-b border-line bg-surface">
@@ -78,23 +81,35 @@ export function App() {
         <p className="mt-2 text-center text-[15px] text-slate-600 sm:mt-3 sm:text-lg">
           Check the format of Indian company and LLP IDs in bulk.
         </p>
-        <Input />
-        <div className="mx-auto mt-6 flex w-fit max-w-full flex-col gap-x-12 gap-y-4 text-sm text-slate-600 sm:mt-8 sm:flex-row">
-          <div className="flex items-center gap-3">
-            <Building2 className="text-primary" aria-hidden="true" size={22} />
-            <div>
-              <strong className="text-ink">CIN</strong> · Company
-              <code className="mt-1 block">L17110MH1973PLC019786</code>
+        <Input onResults={setResults} />
+        {results ? (
+          <Results batch={results} />
+        ) : (
+          <div className="mx-auto mt-6 flex w-fit max-w-full flex-col gap-x-12 gap-y-4 text-sm text-slate-600 sm:mt-8 sm:flex-row">
+            <div className="flex items-center gap-3">
+              <Building2
+                className="text-primary"
+                aria-hidden="true"
+                size={22}
+              />
+              <div>
+                <strong className="text-ink">CIN</strong> · Company
+                <code className="mt-1 block">L17110MH1973PLC019786</code>
+              </div>
+            </div>
+            <div className="flex items-center gap-3">
+              <UsersRound
+                className="text-primary"
+                aria-hidden="true"
+                size={22}
+              />
+              <div>
+                <strong className="text-ink">LLPIN</strong> · Partnership
+                <code className="mt-1 block">AAA-1234</code>
+              </div>
             </div>
           </div>
-          <div className="flex items-center gap-3">
-            <UsersRound className="text-primary" aria-hidden="true" size={22} />
-            <div>
-              <strong className="text-ink">LLPIN</strong> · Partnership
-              <code className="mt-1 block">AAA-1234</code>
-            </div>
-          </div>
-        </div>
+        )}
       </main>
       <footer className="mt-auto px-5 py-5 text-center text-sm text-slate-600">
         A valid format alone does not confirm registration with the MCA.

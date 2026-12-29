@@ -12,7 +12,7 @@ for (const width of [320, 768, 1440]) {
     await expect(guide).toBeFocused()
     await expect(guide).toHaveCSS('outline-width', '2px')
     await page.keyboard.press('Enter')
-    await expect(page.getByRole('dialog')).toBeVisible()
+    await expect(page.getByRole('dialog')).toContainText('10,000 IDs')
     await page.keyboard.press('Escape')
     await expect(guide).toBeFocused()
     await page.keyboard.press('Tab')
@@ -23,6 +23,10 @@ for (const width of [320, 768, 1440]) {
     await expect(button).toBeFocused()
     await page.keyboard.press('Enter')
     await expect(page.getByRole('status')).toContainText('Line 4')
+    await page.getByRole('button', { name: 'Details for line 1' }).click()
+    await expect(page.getByText('019786', { exact: true })).toBeVisible()
+    await page.getByRole('button', { name: 'Details for line 2' }).click()
+    await expect(page.getByText(/LLPINs contain/)).toBeVisible()
     expect(
       await page.evaluate(() => document.documentElement.scrollWidth),
     ).toBeLessThanOrEqual(width)
@@ -57,6 +61,16 @@ test('checks a large mixed batch locally and resets feedback on edit', async ({
   await expect(page.getByText('10,000 lines')).toBeVisible()
   await page.getByRole('button', { name: 'Check IDs' }).click()
   await expect(page.getByRole('status')).toContainText('10000 valid, 0 invalid')
+  await expect(
+    page.getByRole('button', { name: /Details for line/ }),
+  ).toHaveCount(25)
+  await page.getByLabel('Page', { exact: true }).selectOption('400')
+  await expect(
+    page.getByRole('button', { name: 'Details for line 10000' }),
+  ).toBeVisible()
+  await page.getByRole('button', { name: 'Previous page' }).click()
+  await page.getByRole('button', { name: 'Next page' }).click()
+  await expect(page.getByRole('button', { name: 'Next page' })).toBeDisabled()
   await page.getByRole('button', { name: 'Clear' }).click()
   await expect(page.getByRole('status')).toBeEmpty()
   expect(requests).toEqual([])

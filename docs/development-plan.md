@@ -1,6 +1,6 @@
 # Review gates
 
-Module 05 is the current review gate. Stop after each module for owner review. Each implementation module includes relevant tests, updated evidence, scoped diff, commit, push and remote verification.
+Module 06 is the current review gate. Stop after each module for owner review. Each implementation module includes relevant tests, updated evidence, scoped diff, commit, push and remote verification.
 
 |Module|Deliverable and exit evidence|
 |---|---|

@@ -1,5 +1,19 @@
 # Verification record
 
+## Module 06
+
+Executed 2026-12-29 on Windows with Vitest and Playwright Chromium. Run npm run test:coverage, npm run build and npm run test:e2e. Earlier 20,000-row evidence refers to the old limit.
+
+|ID and module|Input and preconditions|Steps and expectation|Actual evidence|Status|
+|---|---|---|---|---|
+|R01 CIN|Padded lowercase and repeat separated by a blank line|Submit, expand, collapse and edit. Check all six fields, original, repeat and reset|[Component test](tests/results.test.tsx) matched 019786 and line 1, then removed stale table|PASS|
+|R02 explanations|LLPIN, unfamiliar codes, six malformed fields and markup|Expand rows. Check serial, unavailable fields, preserved codes, issue list and safe text|Both cases passed. Six errors displayed and zero injected images|PASS|
+|R03 copy|Stubbed clipboard accepts or rejects|Copy lowercase ID. Expect normalized text and manual fallback on denial|Both cases passed, including feedback and expanded original|PASS|
+|R04 layout and guide|320×568, 768×800 and 1440×800|Use keyboard, inspect guide, submit and expand both families. Check overflow|Three [browser cases](tests/e2e/design.spec.ts) passed with 10,000 in the guide. Reviewed [desktop](docs/results.png) and [mobile](docs/results-mobile.png)|PASS|
+|R05 limits|10,000 mixed rows and 10,001 nonblank rows|Simulate paste, jump to page 400, move back and forward, clear. Reject excess without truncation|25 rows mounted, line 10,000 reachable, no requests observed after load. [Overflow test](tests/input.test.tsx) retained full input|PASS|
+
+108 Vitest and four browser cases passed. V8 reported 89.44% lines and 96.47% branches overall. Formatting, lint and TypeScript build passed. Clipboard permission tests used mocks. Physical devices and assistive technologies remain scheduled for later review.
+
 ## Module 05
 
 Executed 2026-12-29 on Windows with Node 25.2.0. Run npm run test:coverage, npm run build and npm run test:e2e. [Component tests](tests/input.test.tsx) and [Chromium tests](tests/e2e/design.spec.ts) replace the retired palette interactions. Shared button checks remain.

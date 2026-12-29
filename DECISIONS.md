@@ -1,5 +1,13 @@
 # Engineering decisions
 
+## Module 06 · 2026-12-29
+
+|ID|Problem and alternatives|Choice and benefit|Cost and follow-through|Basis|
+|---|---|---|---|---|
+|D22|Revisit the provisional 20k ceiling|Accepted the owner's 10,000 nonblank row limit. The guide and parser read one constant|Larger pastes require splitting. Supersedes D15 row limit|R04 R05|
+|D23|Render a whole batch or page it|Accepted a 25-row table with mobile card styling. Every page remains directly accessible|Users navigate for later records. Disclosure state is local to each page|R04 R05|
+|D24|Copy raw or normalized values|Accepted normalized copy with original input in Details. Clipboard rejection opens Details|Clipboard permission and manual selection vary by browser|R03|
+
 ## Module 05 · 2026-12-29
 
 |ID|Problem and alternatives|Choice and benefit|Cost and follow-through|Basis|

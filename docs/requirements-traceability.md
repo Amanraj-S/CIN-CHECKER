@@ -1,5 +1,7 @@
 # Assignment coverage
 
+Module 06 checks [R01–R05](../TESTING.md#module-06) cover M01–M09 at the local interface. E03 includes duplicate indicators and E04 includes individual copy. Filtering, search and CSV remain scheduled for Module 08.
+
 Module 05 connects [Input](../src/components/Input.tsx) to the engine. [H1–H5](../TESTING.md#module-05) cover M01, E02 and the input portion of M02, M03, M09 and E05. Complete results and device acceptance remain scheduled.
 
 Module 04 domain checks passed on 2026-12-29. [Q1–Q6](../TESTING.md#module-04) record inputs, expectations and results.
@@ -18,19 +20,19 @@ Module 03 implements the domain portion of M01–M08 and E03. See [V1–V5](../T
 |---|---|---|---|---|
 |M01|Paste mixed lists one ID per line|src/components/Input.tsx and src/domain/batch.ts|H2 H5 T03 compare line numbers|PASS for simulated paste and local totals|
 |M02|Identify valid and invalid formats|Rules src/domain/cin.ts and llpin.ts|T01 T02 fixture assertions|V1–V4 passed, domestic scope|
-|M03|Explain each error precisely|Details src/components/Details.tsx|T01 T02 T05 inspect field errors|V2 V4 passed, display pending|
+|M03|Explain each error precisely|Details src/components/Details.tsx|T01 T02 T05 inspect field errors|R02 R03 passed for multi-error display|
 |M04|Company or LLP|Classifier src/domain/batch.ts|T02 T03 compare labels|V1 V4 passed, ambiguous rows unclassified|
 |M05|Listed or unlisted where encoded|Flag src/domain/cin.ts|T01 T02 compare L/U and absent|V1 passed for L and U. V4 verifies absence|
 |M06|State where encoded|Mappings src/domain/reference.ts|T01 T02 cross-check aliases|V1 V2 passed, partial dictionary|
 |M07|Year where encoded|Year src/domain/cin.ts|T01 T02 clock boundaries|V1 V3 passed, plausibility only|
 |M08|Company type where encoded|Ownership src/domain/reference.ts|T01 T02 compare labels|V1 V2 passed, open dictionary|
-|M09|Bulk mobile and desktop use|Results src/components/Results.tsx|T05 T07 viewport and timing|D07 D09, no measurements|
-|M10|Public access without login|Page src/app/App.tsx and Vercel|T08 signed-out smoke|Module 14 authorization pending|
+|M09|Bulk mobile and desktop use|Results src/components/Results.tsx|T05 T07 viewport and timing|R04 R05 passed in Chromium, physical devices pending|
+|M10|Public access without login|Page src/App.tsx and Vercel|T08 signed-out smoke|Module 14 authorization pending|
 
 |Enhancement ID|Feature|Proposed file|Verification|Basis and limit|
 |---|---|---|---|---|
 |E01|Optional registry|api/registry.ts|T04 fixtures|F1, public permission unresolved|
 |E02|Sample, clear, counters, privacy|src/components/Input.tsx|H1–H5|PASS in component and Chromium checks|
-|E03|Duplicates, search, filters, summary|src/components/Results.tsx|T03 T05 T07 counts|V5 passed for duplicates only|
-|E04|Copy and safe CSV|src/utils/export.ts|T05 T06 round-trip|Spreadsheet behavior varies|
+|E03|Duplicates, search, filters, summary|src/components/Results.tsx|T03 T05 T07 counts|R01 passed for duplicate labels and totals|
+|E04|Copy and safe CSV|src/components/Results.tsx and planned export|R03 T06|Copy tested with stubs, export pending|
 |E05|Security and accessibility|server/ and src/components/|T04 T05 T06 T07 audit|Controls proposed only|

@@ -20,6 +20,6 @@ First screen in reading order
 1. Small product header, H1, one sentence about local checks.
 2. Persistent textarea label, Try sample data, examples, line count and privacy note.
 3. Visible Check IDs, secondary Clear. Keep empty controls understandable. Ask before replacing existing input with samples.
-4. Show totals and the first issue after submission. The table, cards, lookup, filters and export belong to later modules.
+4. On submission, focus the results heading. The same table becomes stacked cards below 48rem. Each disclosure shows original text and decoded fields. Use page navigation for large batches.
 
 Retain focus on predictable controls, announce counts and failures politely and label disclosure state. Use a visible offset focus ring, 44px target goal, wrapping long tokens and text alongside status icons. Provide hover, pressed, disabled and busy feedback. Verify 4.5:1 ordinary text and 3:1 necessary control contrasts on actual backgrounds, keyboard order, zoom and reflow against [WCAG 2.2](https://www.w3.org/TR/WCAG22/). No conformance claim.
