@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 · Module 03
+
+- Added local CIN and LLPIN parsing, historical area labels, type decoding, field diagnostics and warnings for unknown codes.
+- Added batch input limits, physical line tracking, first-occurrence links and separate totals for validity and duplicates.
+- Added focused domain tests, source records, measured parser timings and examples for reviewers.
+
 ## 2026-12-29 · Module 02
 
 - Added the React and TypeScript preview, shared Tailwind styles and Lucide button states.

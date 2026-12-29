@@ -1,6 +1,6 @@
 # CIN Checker
 
-**Module 02 · Design preview and development tools** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
+**Module 03 · Local validation engine and design preview** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
 
 A finance professional with a mixed list of Indian company and LLP identifiers should be able to find errors, see the original line and understand what each number encodes. The planned public page requires no login.
 
@@ -23,7 +23,20 @@ npm ci --ignore-scripts
 npm run dev
 ```
 
-Open the local link Vite prints. Press Tab and Enter to show the palette and Space to hide it. The preview runs without credentials. Identifier validation starts in Module 03 and the input screen is scheduled for Module 05.
+Open the local link Vite prints. Press Tab and Enter to show the palette and Space to hide it. The preview runs without credentials. The input screen is scheduled for Module 05.
+
+### Review the validation engine
+
+Run `npm test -- tests/domain.test.ts` to check the [focused examples](tests/domain.test.ts). The [entry points](src/domain/batch.ts) run in memory with no network or storage.
+
+```ts
+import { validateBatch } from './src/domain/batch'
+
+const batch = validateBatch(' aaa-1234 \n\nAAA-1234\nAAA1234')
+console.log(batch.total, batch.valid, batch.invalid, batch.duplicates) // 3 2 1 1
+```
+
+The second result points to line 1. The last explains the missing separator. A valid shape may carry warnings for unfamiliar codes. Registration requires separate evidence. Split pastes exceeding 20,000 nonblank rows or 2,000,000 UTF-16 code units before calling the batch parser. See [limits and field meanings](docs/validation-rules.md).
 
 React and strict TypeScript power the preview. Vite builds the page, Tailwind supplies styles and Lucide provides icons. See the [architecture](docs/architecture.md) for future modules.
 

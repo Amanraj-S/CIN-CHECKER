@@ -40,3 +40,17 @@ Each row is a suite to expand into dated individual cases. Actual result, execut
 |P4 browser|Built assets, tests/e2e/design.spec.ts at 320, 768 and 1440px|Check purple background, Tab focus outline, Enter and Space disclosure and document width|3/3 Edge and 3/3 Chromium passed after browser installation and B01 fix|PASS|
 
 Initial Chromium launch failed before any page assertions because the browser executable was missing. Install the headless shell as documented. For Edge on Windows PowerShell set `$env:PW_CHANNEL='msedge'` in a fresh terminal before running the browser command. Run regressions for each fix. Keep genuine sandbox tests separate from GitHub Actions.
+
+## Module 03
+
+Executed 2026-12-29 on Windows 10.0.26300, Node 25.2.0. Reproduce V1–V5 with `npm test -- tests/domain.test.ts`. [Test cases](tests/domain.test.ts) include reference examples and synthetic mutations. Each parameterized input counts once.
+
+|ID and area|Input and precondition|Steps and expectation|Actual evidence|Status|
+|---|---|---|---|---|
+|V1 CIN decoding|Assignment example and five government records|Decode listed, unlisted, Pune, Coimbatore, Odisha, government and historical non-profit fields. Preserve 019786|6/6 matched expected fields and labels|PASS|
+|V2 CIN errors|Six corrupted fields, then unknown state and type|Inspect fields, positions, warning severities and labels|2/2 passed. Six errors on one row and two warnings on another|PASS|
+|V3 year and alignment|1862 fixture with reference years 1862 and 1861, zero and shortened variants|Accept boundary, reject later and zero, isolate length failure|1/1 passed|PASS|
+|V4 LLPIN|Padded lowercase, missing, extra or Unicode separator, invalid letters and digits|Check only LLP fields on success and exact issue list on failure|7/7 passed|PASS|
+|V5 batch|Mixed CRLF, LF and CR, blanks, repeats, long text and over-budget submissions|Check physical lines, duplicate pointers, counts, full raw line and explicit RangeError|2/2 passed|PASS|
+
+The full Vitest run passed 21/21 including three existing component cases. The coverage rerun passed with 98.73% domain lines and 97.36% domain branches. Formatting also passed. Production preview regression passed 3/3 in Chromium at 320, 768 and 1440px. Type checking, lint and build passed. The [timing record](docs/security-performance.md) covers the domain in isolation. Broader suites T01–T08 retain their planned scope.

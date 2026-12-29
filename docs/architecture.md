@@ -46,3 +46,7 @@ Domain code imports neither React nor server configuration. Both runtimes call t
 Keep the raw batch in memory. Derive totals from all rows, filtered counts from matches and render one page. Key rows by batch revision and line. Editing invalidates prior results, aborts requests and ignores late completions. Coalesce repeated lookups per normalized ID within that revision.
 
 Registry starts at **not checked**. A click leads to **unsupported**, **configuration unavailable** or **checking**. Terminal outcomes include **sandbox record found**, **record not found**, **unsupported**, **rate limited**, **request timeout**, **configuration unavailable** and **service unavailable**. Only a new user action retries. See [provider mapping](research.md). Local results remain usable in every state.
+
+## Module 03 implementation
+
+The [batch entry points](../src/domain/batch.ts) share the normalization and routing logic for a single string and a multiline paste. Both parsers return a discriminated result defined in [types.ts](../src/domain/types.ts). The caller must retain the original input if the batch exceeds its [budget](validation-rules.md). The preview remains the current browser entry point. The engine has no React, network, storage or registry dependencies.

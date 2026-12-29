@@ -29,6 +29,28 @@ The [platform](https://www.filesure.in/api-platform) links to [developer documen
 - Published ceilings are 120 calls/minute per address and 300/minute per key. Spending or work-starting operations have a separate 90/minute ceiling and are excluded. Respect Retry-After for 429 RATE_LIMITED or TEAM_PAUSED. No automatic retries.
 - Free test access does not establish permission to redistribute results to anonymous visitors. No explicit public-demo grant confirmed in the reviewed reference. Confirm terms with FileSure before exposing the proxy. Otherwise keep it disabled and retain the MCA route.
 
+## Module 03 · Code evidence
+
+Rechecked on 29 December 2026. These observations support the labels in [reference.ts](../src/domain/reference.ts). A code indicates a registration area or category. Office names can cover multiple jurisdictions. The year inside a CIN records incorporation and cannot date a code change.
+
+**R9.** [MoSPI ASI instruction booklet, item 9.3](https://mospi.gov.in/sites/default/files/publication_reports/Instruction.pdf#page=4) gives the field layout and 11 ownership codes. Preserve the original code for historical interpretation. [MCA list to 1980](https://www.mca.gov.in/Ministry/pdf/llpreg_1980.pdf#page=1) illustrates WB and PN with 1862 and 1872 records. [MCA 2010 LLP list](https://www.mca.gov.in/Ministry/pdf/List%20of%20LLPs-2010.pdf#page=1) shows AAA-0565 with a separate date.
+
+**R10.** [MCA Cuttack notice](https://www.mca.gov.in/Ministry/pdf/STK7NoticeCuttack13_16082018.pdf#page=1) pairs U72200OR2014OPC018106 with an OPC name. This supports OPC and OR. [MCA Uttarakhand](https://www.mca.gov.in/Ministry/pdf/RocUttarakhandFinal_30082018.pdf#page=1) shows UR. [MCA Chhattisgarh](https://www.mca.gov.in/Ministry/pdf/STK7Chattisgarh_24102019.pdf#page=2) shows CT. [MCA list A–F](https://www.mca.gov.in/LLP/dca/Defaulters_List/CompanyListA_F.pdf#page=112) shows AN. These publications establish usage independently of current standing.
+
+**R11.** Cross-check R4 [Annexure 4](https://www.dpiit.gov.in/static/uploads/2025/07/0d6159174c83f9e2800ad84cb30e4918.pdf) using the following PDF pages. Examples include PN with Pune, TZ with Coimbatore and TG with Hyderabad. Several pairs share one registrar, including DL and HR.
+
+|PDF pages|Observed pairs|
+|---|---|
+|1–2|CH DL GJ HR MH PB PN RJ TN UP OR TG KA ML WB TZ AP UR KL|
+|38 and 70–72|AS PY BR CT|
+|111–112 and 155|MN JK MP GA|
+
+**R12.** Additional evidence by territory
+
+- [AR](https://aphwcl.nic.in/pdf/tender/notice/2026/Corrigendium.pdf#page=1), [HP](https://amrut.mohua.gov.in/uploads/saasci/01122025-Mountain-TownshipHimachal-Pradesh-35-Hect-SASCI.pdf#page=85), [JH](https://jsbccl.jharkhand.gov.in/assets/admin/uploads/career/Asst_Manager_%28ST%29.pdf#page=1), [TR](https://tripura.gov.in/sites/default/files/Notification_82.pdf#page=1), [NL](https://nidc.nagaland.gov.in/contact-us/) and [MZ](https://data.gov.in/files/ogdpv2cms/s3fs-public/datafile/aizawl.pdf#page=1) appear in public agency documents.
+- [DD](https://cdnbbsr.s3waas.gov.in/s371e09b16e21f7b6919bbfc43f6a5b2f0/uploads/2023/10/202310101415413411.pdf#page=1) and [DN](https://cdn.s3waas.gov.in/s35878a7ab84fb43402106c575658472fa/uploads/2024/01/2024011260.pdf#page=1) remain distinct in source identifiers. Retain both historical labels.
+- [LD](https://cdn.s3waas.gov.in/s358238e9ae2dd305d79c2ebc8c1883422/uploads/2020/06/2020060390.pdf#page=1) and [LH](https://cdnbbsr.s3waas.gov.in/s395192c98732387165bf8e396c0f2dad2/uploads/2023/09/20230927302296646.pdf#page=1) distinguish Lakshadweep and Ladakh. [SK](https://www.zaubacorp.com/companies-list/state-SIKKIM/companytype-PTC/status-Active-company.html) is provisional based on secondary listings including U74999SK2016PTC013232.
+
 ## Questions to resolve
 
-Before Module 03, verify territorial aliases, effective dates and newer ownership labels against dated MCA rows. No complete all-era grammar, universal NIC edition, reserved serial list or definitive domestic LLPIN exception list established. Before Module 07, reconfirm sample membership, LLP payload casing, provider terms and rate scope. Before UI sign-off, inspect current rendered styles as described in the [design notes](design-system.md).
+An authoritative SK row and effective dates for territorial changes remain open. No complete all-era grammar, universal NIC edition, reserved serial list or definitive domestic LLPIN exception list established. Before Module 07, reconfirm sample membership, LLP payload casing, provider terms and rate scope. Before UI sign-off, inspect current rendered styles as described in the [design notes](design-system.md).

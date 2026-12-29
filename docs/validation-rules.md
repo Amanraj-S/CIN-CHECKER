@@ -1,14 +1,16 @@
-# Proposed validation contract
+# Module 03 validation contract
 
 Evidence IDs refer to the [research register](research.md). Distinguish invalid syntax, impossible values, unrecognized codes and historically documented values. Only the first two fail a local check.
 
 ## Input and feedback
 
-1. Enforce disclosed batch and line limits before expensive processing. Reject overflow explicitly, preserve the input and never silently slice it. Choose limits after benchmarking at least 10,000 rows.
+1. validateBatch throws RangeError for over 2,000,000 UTF-16 code units or 20,000 nonblank rows. The caller must keep the paste for correction and show the error. These are provisional resource budgets following the local 10k measurements in TESTING.md. Each individual line is bounded by the paste budget. A wrong length produces an error with the full original value retained.
 2. Split CRLF, LF or CR as logical breaks. Keep one-based physical line numbers and raw text. Ignore empty trimmed lines. Prompt if no values remain.
 3. Trim outer whitespace and uppercase ASCII letters only. Show normalization. Keep interior spaces, Unicode lookalikes, punctuation and leading zeros intact. Compare normalized strings with a Map to mark repeats with their first line. Count every nonblank row once, including repeats.
 4. Route by shape. A hyphenated short token or three letters followed by four digits suggests an LLPIN. A long positional token suggests a CIN even with a bad first character. Give both patterns when ambiguous. Do not label an ambiguous failure as a known entity.
-5. Report expected and actual length. For aligned fields collect every independent error with positions. Avoid cascading field guesses after a missing character. Decode reliable fields only. Each issue carries field, code, severity and readable guidance.
+5. Use the normalized text for one-based positions. Length uses JavaScript UTF-16 units. At 21 positions report the first bad character of each failing CIN field. At other lengths avoid guessing shifted fields. An LLPIN can also report prefix, separator and serial separately. Each issue has a field, severity, code, guidance and optional position.
+
+Call validateIdentifier(raw) for one string and validateBatch(text) for a list. Both accept a trusted optional numeric reference year for deterministic testing. A valid result includes details and may have warnings. A failure has null details to prevent guesses about entity identity. Duplicate counts overlap valid and invalid totals. Whitespace-only batches return zero rows. A standalone empty string passed to validateIdentifier returns an empty-input error.
 
 ## CIN · 21 ASCII characters
 
@@ -21,13 +23,13 @@ Evidence IDs refer to the [research register](research.md). Distinguish invalid 
 |13–15|PLC|Three letters. Decode known ownership codes. Unknown triplets need manual confirmation.|
 |16–21|019786|Six digits as text. R1 supports padding. No assumed checksum or nonzero rule.|
 
-Example **X17A10M1197ZP2C01978B** has independent errors in all six fields. For position 4 say “Industry code needs five digits. Found A at position 4.” For ZZ in positions 7–8 say “State code ZZ is unfamiliar. Check the MCA record.” A warning leaves format valid.
+Example **X17A10M1197ZP2C01978B** has independent errors in all six fields. The industry issue points to position 4. A well-shaped unfamiliar code such as ZZ in positions 7–8 generates a warning and keeps the format valid.
 
 ### Reference data policy
 
 R1 confirms MH (Maharashtra). R3 and R4 establish PN as a real code associated with Pune, Maharashtra. TG appears with Hyderabad, Telangana. Preserve original codes alongside labels. A CIN alone may not establish today's address or registrar.
 
-Working state candidates for verification against R5 include AS Assam, BR Bihar, DL Delhi, GJ Gujarat, HR Haryana, KA Karnataka, TN Tamil Nadu, UP Uttar Pradesh and WB West Bengal. F1 and R3 show examples of several pairs. Check OR/Odisha, UR/Uttarakhand, CT/Chhattisgarh, older AP/Telangana boundaries and merged territories individually. Do not substitute vehicle or GST codes. Before shipping, group dated records by pair, state and ROC, retain evidence for each mapping and flag conflicts. This is a partial research list.
+The [reference table](../src/domain/reference.ts) uses dated examples and retains the two-letter code. DD and DN describe historical territories. OR denotes Odisha, UR Uttarakhand, CT Chhattisgarh and LH Ladakh. SK has secondary evidence only. State and type labels describe encodings. A transfer or reorganization may change how they relate to current records. See R9–R12 for evidence and gaps.
 
 R2 ownership legend, grouped by meaning
 
@@ -35,7 +37,7 @@ R2 ownership legend, grouped by meaning
 - GOI union government, SGC state government.
 - FLC public and FTC private with foreign association under the survey classification. These remain domestic CIN shapes.
 - ULL public unlimited, ULT private unlimited. GAP public and GAT private guarantee/association.
-- NPL historical Section 25 non-profit. Avoid claiming current legal privileges. OPC is a proposed one-person company label pending a paired CIN record (R7 gives context only).
+- NPL historical Section 25 non-profit. Avoid claiming current legal privileges. OPC indicates a one-person company (R7 and R10).
 
 ### LLPIN · eight ASCII characters
 

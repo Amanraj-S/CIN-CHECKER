@@ -1,5 +1,14 @@
 # Engineering decisions
 
+## Module 03 · 2026-12-29
+
+|ID|Problem and alternatives|Choice and benefit|Cost and follow-through|Basis|
+|---|---|---|---|---|
+|D13|Whole-string pass/fail or field diagnostics|Accepted positional checks and a typed success/failure result. Independent errors can appear together|A shifted CIN gets length guidance first. Only successful rows expose details|R1, R6, V2|
+|D14|Fixed dictionary or open-ended evidence|Accepted nullable labels and warnings on unknown well-shaped codes. Keep the source pair and leading zeros|Refresh records and clarify ambiguous labels. SK still needs primary corroboration|R9–R12, V1–V2|
+|D15|Unlimited paste or an explicit budget|Accepted 20k nonblank rows and 2M UTF-16 units. Lazy line iteration and a Map preserve first occurrences|Overflow rejects the whole paste. Confirm device memory limits in Module 10|V5 and local parser measurements|
+|D16|System year per row or one Indian year per batch|Accepted a single Kolkata calendar year and injectable test year for deterministic rollovers|Depends on the host clock. Treat year plausibility as an application rule|R3 and V3|
+
 ## Module 02 · 2026-12-29
 
 |ID|Problem and alternatives|Choice and benefit|Cost and follow-through|Basis|

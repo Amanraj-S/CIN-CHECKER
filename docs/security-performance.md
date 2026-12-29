@@ -19,3 +19,15 @@ See [OWASP CSV guidance](https://owasp.org/www-community/attacks/CSV_Injection) 
 Aim for linear parsing with a Map, one pass over matches per filter change, paged rendering and deferred export. Measure a production build with performance.now around parsing alone, separate from paint. Warm up, then record median, p95 and max over 20 runs for mixed and duplicate-heavy batches. Target p95 below 50 ms for 100, 150 ms for 1,000 and 1 s for 10,000. Record laptop CPU, RAM, OS, browser, power mode, commit and fixture mix. Also measure filter and CSV latency, long lines and cancellation. Consider a worker only after observed blocking.
 
 Run mobile and desktop Lighthouse three times on a production preview. Record median performance (goal ≥90), accessibility (≥95) and LCP (under 2.5 s), bundle transfer and throttling settings. Lab measurements cannot establish field performance.
+
+## Module 03 parser measurements
+
+Windows build 26300, Intel Core i5-13420H, 16 GiB, Node 25.2.0. Built src/domain/batch.ts as an in-memory minified ES module via Vite, isolated from the React entry. Timed validateBatch with performance.now after four warmups, 20 calls per case. Each mix rotates a valid private company, an LLP and a CIN with two malformed fields. Increment zero-padded serials by row index for distinct input, or use the index modulo ten for heavy repetition. Check row, invalid and duplicate counts after each measurement. p95 is sorted observation 19 of 20.
+
+|Rows|Distinct median / p95 / max (ms)|Ten identifiers median / p95 / max (ms)|
+|---|---|---|
+|100|0.33 / 0.51 / 3.80|0.36 / 0.45 / 1.57|
+|1,000|2.90 / 4.79 / 10.47|2.14 / 3.37 / 3.67|
+|10,000|27.19 / 32.91 / 36.38|18.99 / 24.03 / 25.38|
+
+Local parsing met all three timing targets in this run. Browser rendering, phone memory use and power profile remain unmeasured. Repeat in the integrated browser during Module 10 before revising the batch budget or adding a worker.
