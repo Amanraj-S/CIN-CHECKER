@@ -119,7 +119,7 @@ async function lookup(
 }
 
 type Quota = (request: Request) => Promise<boolean>
-export function createRegistry(quota?: Quota) {
+export function createRegistry(quota?: Quota, processLimit = 10) {
   const starts: number[] = []
   let active = 0
   let pausedUntil = 0
@@ -147,7 +147,8 @@ export function createRegistry(quota?: Quota) {
     while (starts.length && starts[0]! <= now - 60000) starts.shift()
     if (now < pausedUntil)
       return reply('limited', 429, Math.ceil((pausedUntil - now) / 1000))
-    if (active >= 2 || starts.length >= 10) return reply('limited', 429, 60)
+    if (active >= 2 || starts.length >= processLimit)
+      return reply('limited', 429, 60)
     active++
     starts.push(now)
     try {

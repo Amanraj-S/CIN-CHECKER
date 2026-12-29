@@ -113,7 +113,7 @@ Windows PowerShell, Git 2.50.0.windows.2, 2026-12-29. Documentation review only.
 |D3 sandbox|Public portal|Compare proposed route and samples with YAML|F1 records both families, test prefix and errors|PASS|
 |D4 design|Homepage|Inspect exact font and colors|Challenge page instead of CSS, tokens provisional|BLOCKED|
 |D5 navigation|13 Markdown files|Resolve each relative link from its containing folder|PowerShell found no missing destinations|PASS|
-|D6 hygiene|Repository ignore rules|Run git check-ignore on .env, .env.local, .vercel/config.json, node_modules/a, dist/a and private.key|All six matched|PASS|
+|D6 hygiene|Repository ignore rules|Run git check-ignore on .env, .env.local, .env.production, node_modules/a, dist/a and private.key|All six matched|PASS|
 
 ## Implementation backlog
 

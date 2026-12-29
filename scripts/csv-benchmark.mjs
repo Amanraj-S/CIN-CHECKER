@@ -35,13 +35,13 @@ try {
           for (let index = 0; index < count; index++) {
             const number = index % distinct
             const serial = String(number).padStart(6, '0')
-          const kind = number % 4
-          const id =
-            kind === 1
-              ? 'AAA-' + serial.slice(-4)
-              : kind === 2
-                ? 'INVALID' + serial
-                : 'U00001MH2000PTC' + serial
+            const kind = number % 4
+            const id =
+              kind === 1
+                ? 'AAA-' + serial.slice(-4)
+                : kind === 2
+                  ? 'INVALID' + serial
+                  : 'U00001MH2000PTC' + serial
             lines.push(
               `${index + 1},Illustrative Company ${index},${id},Mumbai,Unlisted`,
             )

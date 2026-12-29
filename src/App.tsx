@@ -8,11 +8,26 @@ import type { Batch } from './domain/batch'
 
 const cinFields = [
   ['L', '1', 'Listing status', 'L means listed. U means unlisted.'],
-  ['17110', '2–6', 'Industry code', 'Five digits identify the business activity.'],
+  [
+    '17110',
+    '2–6',
+    'Industry code',
+    'Five digits identify the business activity.',
+  ],
   ['MH', '7–8', 'State or region', 'MH means Maharashtra.'],
-  ['1973', '9–12', 'Incorporation year', 'The company was incorporated in 1973.'],
+  [
+    '1973',
+    '9–12',
+    'Incorporation year',
+    'The company was incorporated in 1973.',
+  ],
   ['PLC', '13–15', 'Company type', 'PLC means public limited company.'],
-  ['019786', '16–21', 'Registration number', 'Six digits, including the leading zero.'],
+  [
+    '019786',
+    '16–21',
+    'Registration number',
+    'Six digits, including the leading zero.',
+  ],
 ]
 
 const llpinFields = [
@@ -21,7 +36,13 @@ const llpinFields = [
   ['1234', '5–8', 'Serial number', 'Four digits, including any leading zeros.'],
 ]
 
-function FormatExample({ title, fields }: { title: string; fields: string[][] }) {
+function FormatExample({
+  title,
+  fields,
+}: {
+  title: string
+  fields: string[][]
+}) {
   return (
     <section className="mt-5">
       <h3 className="font-semibold">{title}</h3>
@@ -36,7 +57,10 @@ function FormatExample({ title, fields }: { title: string; fields: string[][] })
       </div>
       <dl className="divide-y divide-line">
         {fields.map(([part, positions, label, meaning]) => (
-          <div key={part} className="grid grid-cols-[4.75rem_1fr] gap-3 py-3 text-sm">
+          <div
+            key={part}
+            className="grid grid-cols-[4.75rem_1fr] gap-3 py-3 text-sm"
+          >
             <dt className="flex flex-col items-center gap-1">
               <code className="w-full rounded-md bg-tint py-1 text-center font-bold text-primary">
                 {part}
@@ -85,8 +109,14 @@ function Guide() {
             <X aria-hidden="true" size={20} />
           </button>
         </div>
-        <FormatExample title="Company · CIN · 21 characters" fields={cinFields} />
-        <FormatExample title="Partnership · LLPIN · 8 characters" fields={llpinFields} />
+        <FormatExample
+          title="Company · CIN · 21 characters"
+          fields={cinFields}
+        />
+        <FormatExample
+          title="Partnership · LLPIN · 8 characters"
+          fields={llpinFields}
+        />
         <p className="text-sm text-slate-600">
           An LLPIN carries no listing, state or year information.
         </p>

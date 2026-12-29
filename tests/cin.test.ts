@@ -117,6 +117,14 @@ it.each([example.slice(0, -1), example + '1', example.slice(0, 8)])(
 
 it('keeps a 21-character CIN with corrupt initial fields aligned', () => {
   expect(
-    validateIdentifier('ABC-' + example.slice(4)).issues.map((i) => i.field),
-  ).toEqual(['listing', 'industry'])
+    validateIdentifier('ABC-' + example.slice(4)).issues.map((i) => [
+      i.field,
+      i.position,
+    ]),
+  ).toEqual([
+    ['listing', 1],
+    ['industry', 2],
+    ['industry', 3],
+    ['industry', 4],
+  ])
 })

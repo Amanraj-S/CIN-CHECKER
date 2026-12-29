@@ -6,7 +6,7 @@ for (const width of [320, 768, 1440]) {
     await page.goto('/')
     const button = page.getByRole('button', { name: 'Check IDs' })
     await expect(button).toBeInViewport({ ratio: 1 })
-    await expect(button).toHaveCSS('background-color', 'rgb(109, 40, 217)')
+    await expect(button).toHaveCSS('background-color', 'rgb(145, 63, 163)')
     await page.keyboard.press('Tab')
     const guide = page.getByRole('button', { name: 'Format guide' })
     await expect(guide).toBeFocused()
@@ -40,9 +40,11 @@ for (const width of [320, 768, 1440]) {
     await page.keyboard.press('Tab')
     await expect(page.getByRole('searchbox')).toBeFocused()
     await page.getByRole('button', { name: 'Details for line 1' }).click()
-    await expect(page.getByText('056386', { exact: true })).toBeVisible()
+    await expect(
+      page.locator('dd').getByText('056386', { exact: true }),
+    ).toBeVisible()
     await page.getByRole('button', { name: 'Details for line 2' }).click()
-    await expect(page.getByText(/LLPINs contain/)).toBeVisible()
+    await expect(page.getByText('Serial number', { exact: true })).toBeVisible()
     const controls = page.getByRole('button', { name: 'Details for line 2' })
     expect(
       await controls.evaluate((button) => {

@@ -1,11 +1,11 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from 'vitest'
 import { createRegistry } from '../server/registry'
-import endpoint from '../api/registry'
+import { createRenderRegistry } from '../server/render-registry'
+import { renderQuota } from '../server/render-quota'
 import { samples } from '../shared/registry'
-import { checkRateLimit } from '@vercel/firewall'
 
-vi.mock('@vercel/firewall', () => ({ checkRateLimit: vi.fn() }))
+vi.mock('../server/render-quota', () => ({ renderQuota: vi.fn() }))
 // Synthetic fixtures only. No request leaves the test process.
 const key = 'fsk_test_' + 'a'.repeat(48)
 const meta = { requestId: 'test' }
@@ -101,12 +101,11 @@ it('completes the public endpoint flow with a sandbox key and valid provider fix
   setup()
   vi.stubEnv('FILESURE_API_KEY', key)
   vi.stubEnv('FILESURE_PUBLIC_SANDBOX_ENABLED', 'true')
-  vi.mocked(checkRateLimit)
-    .mockResolvedValueOnce({ rateLimited: false })
-    .mockResolvedValueOnce({ rateLimited: false })
+  vi.stubEnv('REDIS_URL', 'redis://fixture')
+  vi.mocked(renderQuota).mockReturnValue(async () => true)
   send.mockResolvedValue(Response.json(fixture(samples[0])))
 
-  const response = await endpoint.fetch(request())
+  const response = await createRenderRegistry()(request())
 
   expect(response.status).toBe(200)
   expect(await response.json()).toEqual({
@@ -203,13 +202,19 @@ it('blocks public access by default and fails closed on missing or exceeded rule
   setup()
   vi.stubEnv('FILESURE_API_KEY', key)
   vi.stubEnv('FILESURE_PUBLIC_SANDBOX_ENABLED', 'false')
-  expect((await endpoint.fetch(request())).status).toBe(503)
+  expect((await createRenderRegistry()(request())).status).toBe(503)
   vi.stubEnv('FILESURE_PUBLIC_SANDBOX_ENABLED', 'true')
-  vi.mocked(checkRateLimit)
-    .mockResolvedValueOnce({ rateLimited: false, error: 'not-found' })
-    .mockResolvedValueOnce({ rateLimited: false })
-    .mockResolvedValueOnce({ rateLimited: true })
-  expect((await endpoint.fetch(request())).status).toBe(503)
-  expect((await endpoint.fetch(request())).status).toBe(429)
+  vi.stubEnv('REDIS_URL', '')
+  expect((await createRenderRegistry()(request())).status).toBe(503)
+  vi.stubEnv('REDIS_URL', 'redis://fixture')
+  vi.mocked(renderQuota).mockReturnValue(
+    vi
+      .fn<ReturnType<typeof renderQuota>>()
+      .mockRejectedValueOnce(new Error('Store offline'))
+      .mockResolvedValueOnce(false),
+  )
+  const handle = createRenderRegistry()
+  expect((await handle(request())).status).toBe(503)
+  expect((await handle(request())).status).toBe(429)
   expect(send).not.toHaveBeenCalled()
 })

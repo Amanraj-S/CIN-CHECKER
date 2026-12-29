@@ -27,7 +27,7 @@ Generate the UTF-8 CSV on demand in the browser. Quote every field, double embed
 
 Use FileSure’s documented free examples for an optional demonstration. A government snapshot cannot prove current standing and the sandbox cannot check arbitrary IDs. Keep format results independent. One published sample per family limits exposure and avoids a discovery request. A new sample requires deliberate review of the public contract.
 
-Share one handler across local development and the [Vercel Web handler](https://vercel.com/docs/functions/functions-api-reference). The local path needs only a test key. Public operation requires independent permission and shared quotas. Accept only explicit NOT_FOUND on a validated 404 as absence. Discard unrelated fields and provider messages.
+Share one handler across local development and the [Render Node service](server/render.ts). The local path needs only a test key. Public operation requires independent permission and shared quotas. Accept only explicit NOT_FOUND on a validated 404 as absence. Discard unrelated fields and provider messages.
 
 ## Module 06 · 2026-12-29
 
@@ -77,7 +77,7 @@ D01–D09 recorded 2026-12-29. Status for each is accepted for planning, impleme
 |D02|Snapshot database or sandbox lookup|Use FileSure test samples only, avoid stale registry claims|Limited coverage, offer MCA link|R5, F1|
 |D03|One verdict or independent statuses|Separate format and lookup so outage cannot invalidate syntax|Extra UI state and reset tests|R8, F1|
 |D04|Plain JS or typed components|React and strict TS model alternative row states and reuse mobile details|Build tooling, keep runtime schemas too|Brief §6|
-|D05|Direct API or server boundary|Vercel Function isolates key and constrains outbound requests|Cold starts and shared quotas require testing|F1, brief §10|
+|D05|Direct API or server boundary|Render Web Service isolates key and constrains outbound requests|Cold starts and shared quotas require testing|F1, brief §10|
 |D06|Closed modern list or dated evidence|Warn on unknown well-shaped codes to retain historic rows|More manual checks, curate aliases|R2–R4|
 |D07|Render all or paginate|Map and pagination bound visible DOM and retain first line|Memory grows with input, benchmark before workers|Brief §11|
 |D08|Automatic retries or explicit retry|Abort stale calls and require a click to retry to limit traffic|Explain cooldowns and configuration failures|F1|

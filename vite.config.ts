@@ -41,12 +41,7 @@ export default defineConfig({
     include: ['tests/**/*.test.{ts,tsx}'],
     coverage: {
       provider: 'v8',
-      include: [
-        'src/**/*.{ts,tsx}',
-        'server/**/*.ts',
-        'api/**/*.ts',
-        'shared/**/*.ts',
-      ],
+      include: ['src/**/*.{ts,tsx}', 'server/**/*.ts', 'shared/**/*.ts'],
     },
   },
 })

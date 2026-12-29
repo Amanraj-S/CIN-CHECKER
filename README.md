@@ -89,6 +89,10 @@ npm run test:e2e
 
 Use `npm run preview` to inspect dist locally. GitHub Actions runs the checks on pushes and pull requests. See [test evidence](TESTING.md) for local versions and browser options.
 
+## Render hosting
+
+[Deploy the Node service and FileSure sandbox on Render](docs/deployment-render.md). Publish to `deploy/render-free` for the existing Blueprint.
+
 ## Reading guide
 
 - [Primary sources and sandbox contract](docs/research.md) · [Validation rules and examples](docs/validation-rules.md)

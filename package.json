@@ -10,6 +10,8 @@
   "scripts": {
     "dev": "vite",
     "build": "tsc --noEmit && vite build",
+    "build:render": "npm run build && tsc -p tsconfig.render.json",
+    "start": "node dist/node/server/render.js",
     "preview": "vite preview",
     "lint": "eslint . --max-warnings 0",
     "typecheck": "tsc --noEmit",
@@ -22,10 +24,10 @@
     "security:audit": "npm run build && node scripts/security-audit.mjs"
   },
   "dependencies": {
-    "@vercel/firewall": "2.0.2",
     "lucide-react": "1.96.0",
     "react": "19.3.1",
     "react-dom": "19.3.1",
+    "redis": "^5.12.5",
     "zod": "4.6.7"
   },
   "devDependencies": {
