@@ -1,5 +1,13 @@
 # Assignment coverage
 
+Module 04 domain checks passed on 2026-12-29. [Q1–Q6](../TESTING.md#module-04) record inputs, expectations and results.
+
+|Requirements|Verified behavior|Evidence|Remaining review|
+|---|---|---|---|
+|M01 M09 E03|Mixed batches, normalized duplicates and totals at 10k and 20k|Q6 [batch](../tests/batch.test.ts)|Rendered lists, filters and device timing|
+|M02 M03 M04|Format, error positions, unsupported inputs and entity boundaries|Q1 Q4 Q5 [CIN](../tests/cin.test.ts) and [LLPIN](../tests/llpin.test.ts)|Display and user guidance|
+|M05 M06 M07 M08|Listing, regional labels, Indian calendar and company types|Q2 Q3 [CIN](../tests/cin.test.ts)|Historical dictionary maintenance and screen review|
+
 Module 02 provides initial tooling evidence in [P1–P4](../TESTING.md). The preview exercises the shared button and layout at three widths. M09 and E05 still need checks on the completed application.
 
 Module 03 implements the domain portion of M01–M08 and E03. See [V1–V5](../TESTING.md) and [engine tests](../tests/domain.test.ts). User-facing acceptance and all remaining enhancements are planned / NOT RUN. Paths below identify implementation owners and future checks.

@@ -1,5 +1,11 @@
 # Changelog
 
+## 2026-12-29 · Module 04
+
+- Added 79 validation cases covering field boundaries, decoded labels, Unicode, calendar rollover, duplicates and resource limits.
+- Fixed incorrect LLPIN guidance for a 21-character CIN with a damaged prefix (B02).
+- Recorded the initial failure, regression results and V8 coverage in TESTING.md.
+
 ## 2026-12-29 · Module 03
 
 - Added local CIN and LLPIN parsing, historical area labels, type decoding, field diagnostics and warnings for unknown codes.

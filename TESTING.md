@@ -1,5 +1,29 @@
 # Verification record
 
+## Module 04
+
+Executed on 2026-12-29, Windows, Node 25.2.0 and Vitest 4.1.12. Run `npm test -- tests/cin.test.ts tests/llpin.test.ts tests/batch.test.ts` for the 79 new cases. Each parameterized input counts once. Code combinations are synthetic format fixtures. Actual identifiers in the original engine suite are documented in [research](docs/research.md).
+
+|ID and module|Preconditions and input|Procedure and expected result|Actual and evidence|Status|
+|---|---|---|---|---|
+|Q1 CIN errors|Assignment CIN with one change per position, damaged prefix and three lengths|Compare the failing field and position at each of 21 offsets. For shifted input expect a length issue. For ABC- followed by the original tail expect listing and industry errors|25/25 after B02. First run misclassified the damaged prefix. [Cases](tests/cin.test.ts)|PASS|
+|Q2 CIN reference|Two listing flags, twelve types, seven regional codes and two unknowns with a future year|Compare labels, padded numbers and mixed warning/error order|22/22 matched. Unknown codes kept both warnings. [Cases](tests/cin.test.ts)|PASS|
+|Q3 CIN clock|Fake UTC clock on 31 December 2026 and CIN year 2027|Advance from 18:29:59 to 18:30:00 UTC and check the Indian year|1/1 rejected the future year then accepted it at midnight. Clock restored after test|PASS|
+|Q4 LLPIN|Four normalized examples and thirteen malformed strings|Verify LLP-only fields and padded serials. Mutate count, hyphen, spaces, Unicode and digits|17/17 matched including the missing hyphen with five digits. [Cases](tests/llpin.test.ts)|PASS|
+|Q5 classification|Blank, foreign and ambiguous single values|Check diagnostic code and null details|6/6 matched. [Cases](tests/llpin.test.ts)|PASS|
+|Q6 bulk|Whitespace, mixed newlines, invalid repeats, lookalikes, 10k unique rows and both budgets|Compare original text, line references, totals, equality at the limit and RangeError one unit over|8/8 passed. The last of 20,000 identical rows referenced physical line 2. [Cases](tests/batch.test.ts)|PASS|
+
+The first focused run passed 78/79. After [B02](BUGS.md), `npm run test:coverage` passed 100/100 across five files including the 18 prior domain and three component tests. Chromium passed all three existing production preview tests at 320, 768 and 1440 px. Build, type checking, lint and formatting passed. The remaining integration and release checks keep their scheduled gates.
+
+### V8 coverage
+
+|Scope|Statements|Branches|Functions|Lines|
+|---|---|---|---|---|
+|src/domain|88/88|78/78|100%|100%|
+|All included source|94.94%|97.75%|100%|95.55%|
+
+Read coverage/coverage-final.json after the coverage command for per-file counters. The browser smoke tests exercise the preview outside Vitest. The Vitest report leaves main.tsx startup and a preview branch uncovered. Complete domain execution still leaves uncertainty about code meanings and real-world registration.
+
 ## Module 01
 
 Windows PowerShell, Git 2.50.0.windows.2, 2026-12-29. Documentation review only.

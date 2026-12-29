@@ -1,6 +1,6 @@
 # CIN Checker
 
-**Module 03 · Local validation engine and design preview** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
+**Module 04 · Validation tests and coverage** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
 
 A finance professional with a mixed list of Indian company and LLP identifiers should be able to find errors, see the original line and understand what each number encodes. The planned public page requires no login.
 
@@ -26,6 +26,8 @@ npm run dev
 Open the local link Vite prints. Press Tab and Enter to show the palette and Space to hide it. The preview runs without credentials. The input screen is scheduled for Module 05.
 
 ### Review the validation engine
+
+Run `npm run test:coverage` for the full Vitest suite. The [Module 04 report](TESTING.md#module-04) covers field mutations, historical labels, Indian year rollover, LLPIN edge cases and batch limits. The [defect register](BUGS.md) explains how a damaged CIN could receive LLPIN guidance.
 
 Run `npm test -- tests/domain.test.ts` to check the [focused examples](tests/domain.test.ts). The [entry points](src/domain/batch.ts) run in memory with no network or storage.
 

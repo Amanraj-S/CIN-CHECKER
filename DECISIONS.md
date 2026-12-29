@@ -1,5 +1,12 @@
 # Engineering decisions
 
+## Module 04 · 2026-12-29
+
+|ID|Problem and alternatives|Choice and benefit|Cost and follow-through|Basis|
+|---|---|---|---|---|
+|D17|A 21-character value starts like an LLPIN|Accepted CIN field checks before prefix routing at that length. Users see independent field errors when the tail is aligned|An LLPIN padded to 21 characters can receive CIN guidance. Invalid rows keep null details|B02, Q1|
+|D18|Use the implementation tables or independent expected labels in regression tests|Accepted fixed examples from the research register to catch accidental mapping changes|Review fixtures when new records change a label|R2–R4, R9–R12, Q2|
+
 ## Module 03 · 2026-12-29
 
 |ID|Problem and alternatives|Choice and benefit|Cost and follow-through|Basis|

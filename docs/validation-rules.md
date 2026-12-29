@@ -1,4 +1,6 @@
-# Module 03 validation contract
+# Validation contract
+
+Module 04 gives a normalized length of 21 priority over the three-letter and hyphen prefix. This preserves CIN field diagnostics when several leading characters are wrong. The inferred pattern only guides feedback. See [B02](../BUGS.md).
 
 Evidence IDs refer to the [research register](research.md). Distinguish invalid syntax, impossible values, unrecognized codes and historically documented values. Only the first two fail a local check.
 

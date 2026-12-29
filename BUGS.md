@@ -1,5 +1,9 @@
 # Defect register
 
+## B02 · Module 04 · Medium · Resolved
+
+In Q1, replace the first four characters of the assignment CIN with ABC- to produce ABC-10MH1973PLC019786. The classifier chose the LLPIN prefix rule first and reported length and serial problems. The remaining CIN fields still aligned, so the expected diagnostics were listing and industry. The classifier now gives 21-character inputs priority and the CIN parser checks every segment. Both versions reject the malformed input. The regression failed before the fix and passed in the full rerun. See [CIN tests](tests/cin.test.ts).
+
 ## B01 · Module 02 · P4 · Low · Resolved locally
 
 After a missing browser interrupted the first Windows Playwright run, starting the suite again failed on occupied port 4173. The npm wrapper left the Vite child listening after teardown. Changed the preview command to launch Vite through Node directly and moved the test server to 4174. Stopped the identified stale preview. Edge and Chromium ran consecutively on 4174 and both exited successfully. Repeat the two runs to check port release.
