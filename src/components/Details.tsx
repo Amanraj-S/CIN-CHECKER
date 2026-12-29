@@ -1,3 +1,4 @@
+import { DiagnosisView } from './DiagnosisView'
 import { Registry } from './Registry'
 import type { BatchRow } from '../domain/types'
 
@@ -41,7 +42,10 @@ export function Details({ row }: { row: BatchRow }) {
           are unavailable.
         </p>
       )}
-      {row.issues.length > 0 && (
+      {!row.valid && row.diagnosis && (
+        <DiagnosisView diagnosis={row.diagnosis} issues={row.issues} />
+      )}
+      {(row.valid || !row.diagnosis) && row.issues.length > 0 && (
         <ul className="space-y-1">
           {row.issues.map((issue) => (
             <li

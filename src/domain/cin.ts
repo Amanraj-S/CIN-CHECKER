@@ -1,17 +1,66 @@
 import { companyTypes, regions } from './reference'
-import type { Decoded, Field, Issue } from './types'
+import type { Decoded, Diagnosis, Field, Issue } from './types'
+
+const layout = [
+  ['listing', 'Listing flag', 1, /^[LU]$/, 'letter'],
+  ['industry', 'Industry code', 5, /^\d*$/, 'digit'],
+  ['state', 'State code', 2, /^[A-Z]*$/, 'letter'],
+  ['year', 'Incorporation year', 4, /^\d*$/, 'digit'],
+  ['companyType', 'Company type', 3, /^[A-Z]*$/, 'letter'],
+  ['registration', 'Registration number', 6, /^\d*$/, 'digit'],
+] as const
+
+// Only attribute a shift when exactly one field width explains the whole CIN.
+function locateShift(
+  id: string,
+  currentYear: number,
+  issues: Issue[],
+): Diagnosis | null {
+  const delta = id.length - 21
+  if (Math.abs(delta) !== 1) return null
+  let match: { diagnosis: Diagnosis; issue: Issue } | undefined
+  for (const [field, name, , , unit] of layout) {
+    const parts: Diagnosis['parts'] = {}
+    let offset = 0
+    for (const [key, , width, pattern] of layout) {
+      const count = width + (key === field ? delta : 0)
+      const code = id.slice(offset, offset + count)
+      if (!(key === 'listing' && !code) && !pattern.test(code)) break
+      if (key === 'year' && count === 4 && (+code === 0 || +code > currentYear))
+        break
+      parts[key] = code
+      offset += count
+    }
+    if (offset !== id.length) continue
+    if (match) return null
+    match = {
+      diagnosis: { kind: 'CIN', parts },
+      issue: {
+        field,
+        code: 'length',
+        severity: 'error',
+        message: `A CIN needs 21 characters. ${name} has one ${delta < 0 ? 'missing' : 'extra'} ${unit}.`,
+      },
+    }
+  }
+  if (!match) return null
+  issues.push(match.issue)
+  return match.diagnosis
+}
 
 export function checkCin(
   id: string,
   currentYear: number,
   issues: Issue[],
-): Decoded | null {
+): Decoded | Diagnosis | null {
   if (id.length !== 21) {
+    const diagnosis = locateShift(id, currentYear, issues)
+    if (diagnosis) return diagnosis
     issues.push({
       field: 'identifier',
       severity: 'error',
       code: 'length',
-      message: `A CIN needs 21 characters. Found ${id.length}.`,
+      message: `A CIN needs 21 characters. Found ${id.length}. Check the field lengths.`,
     })
     return null
   }

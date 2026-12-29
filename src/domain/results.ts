@@ -1,5 +1,16 @@
 import type { BatchRow } from './types'
 
+export function entityLabel(row: BatchRow) {
+  if (row.details) return row.details.entity
+  if (row.diagnosis?.kind === 'LLPIN') return 'Likely LLP'
+  if (row.diagnosis?.kind === 'CIN') return 'Likely Company'
+  return 'Unknown'
+}
+
+export function formatLabel(valid: boolean) {
+  return valid ? 'Valid format' : 'Invalid format'
+}
+
 export const defaultFilters = {
   search: '',
   format: 'All formats',
@@ -34,7 +45,7 @@ export function filterRows(rows: BatchRow[], filters: Filters) {
       return false
     if (
       filters.entity !== 'All entities' &&
-      row.details?.kind !== filters.entity
+      (row.valid ? row.details.kind : row.diagnosis?.kind) !== filters.entity
     )
       return false
     if (filters.duplicates === 'First only' && row.duplicateOf !== null)

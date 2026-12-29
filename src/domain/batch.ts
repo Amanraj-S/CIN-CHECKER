@@ -51,6 +51,8 @@ export function validateIdentifier(
   const issues: Issue[] = []
   const details = classify(normalized, currentYear, issues)
   const base = { raw, normalized, issues }
+  if (details && 'parts' in details)
+    return { ...base, valid: false, details: null, diagnosis: details }
   return details
     ? { ...base, valid: true, details }
     : { ...base, valid: false, details: null }

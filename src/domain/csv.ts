@@ -1,3 +1,4 @@
+import { entityLabel, formatLabel } from './results'
 import type { BatchRow } from './types'
 
 function cell(value: string | number) {
@@ -40,10 +41,10 @@ export function createCsv(rows: BatchRow[]) {
         row.line,
         row.raw,
         row.normalized,
-        row.valid ? 'Valid' : 'Invalid',
+        formatLabel(row.valid),
         row.duplicateOf ?? '',
         row.issues.map((issue) => issue.message).join(' | '),
-        data?.entity ?? 'Unknown',
+        entityLabel(row),
         cin?.listing,
         cin?.industry,
         cin?.state.code,

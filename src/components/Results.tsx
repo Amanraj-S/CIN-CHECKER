@@ -1,5 +1,11 @@
 import { useState, useRef, useEffect, useMemo } from 'react'
-import { defaultFilters, filterRows, type Filters } from '../domain/results'
+import {
+  defaultFilters,
+  entityLabel,
+  filterRows,
+  formatLabel,
+  type Filters,
+} from '../domain/results'
 import { ResultTools } from './ResultTools'
 import {
   ChevronDown,
@@ -50,13 +56,13 @@ function ResultRow({ row }: { row: BatchRow }) {
             </div>
           )}
         </td>
-        <td>{row.details?.entity ?? 'Unknown'}</td>
+        <td>{entityLabel(row)}</td>
         <td>
           <span
             className={`inline-flex items-center gap-1.5 font-medium ${row.valid ? 'text-success' : 'text-error'}`}
           >
             <Icon size={16} aria-hidden="true" />
-            {row.valid ? 'Valid' : 'Invalid'}
+            {formatLabel(row.valid)}
           </span>
           {warning && (
             <span className="flex items-center gap-1 text-xs text-warning">
@@ -102,7 +108,7 @@ function ResultRow({ row }: { row: BatchRow }) {
             <ul className="space-y-1">
               {row.issues.map((issue) => (
                 <li
-                  key={issue.field}
+                  key={`${issue.field}-${issue.position ?? issue.code}`}
                   className={
                     issue.severity === 'error' ? 'text-error' : 'text-warning'
                   }
@@ -171,8 +177,8 @@ export function Results({ batch }: { batch: Batch }) {
         {(
           [
             ['Total IDs', batch.total, 'text-ink'],
-            ['Valid', batch.valid, 'text-success'],
-            ['Invalid', batch.invalid, 'text-error'],
+            ['Valid format', batch.valid, 'text-success'],
+            ['Invalid format', batch.invalid, 'text-error'],
             ['Duplicates', batch.duplicates, 'text-primary'],
           ] as const
         ).map(([name, count, color]) => (

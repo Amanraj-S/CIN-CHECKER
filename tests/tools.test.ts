@@ -32,8 +32,8 @@ it('writes line references, original spacing, escaped quotes and zero-padded fie
     validateBatch(' aaA-0001 \nAAA-0001\nL17110MH1973PLC019786\nBad,"value"')
       .rows,
   )
-  expect(csv).toContain('"1"," aaA-0001 ","AAA-0001","Valid"')
-  expect(csv).toContain('"2","AAA-0001","AAA-0001","Valid","1"')
+  expect(csv).toContain('"1"," aaA-0001 ","AAA-0001","Valid format"')
+  expect(csv).toContain('"2","AAA-0001","AAA-0001","Valid format","1"')
   expect(csv).toContain('"AAA","0001"\r\n')
   expect(csv).toContain('"019786"')
   expect(csv).toContain('"Bad,""value"""')
@@ -50,8 +50,8 @@ it.each([
 ])('guards spreadsheet input %j', (value) => {
   const csv = createCsv(validateBatch(value).rows)
   expect(csv).toContain(`"1","'${value}","`)
-  if (value.startsWith('\t')) expect(csv).toContain('"TEXT","Invalid"')
-  else expect(csv).toContain(`"'${value.trim().toUpperCase()}","Invalid"`)
+  if (value.startsWith('\t')) expect(csv).toContain('"TEXT","Invalid format"')
+  else expect(csv).toContain(`"'${value.trim().toUpperCase()}","Invalid format"`)
 })
 it('filters and exports 10,000 rows across page boundaries', () => {
   const rows = validateBatch('AAA-0001\nBBB-0002\n'.repeat(5000)).rows
@@ -63,5 +63,5 @@ it('filters and exports 10,000 rows across page boundaries', () => {
   expect(matches).toHaveLength(4999)
   const csv = createCsv(matches)
   expect(csv.split('\r\n')).toHaveLength(5001)
-  expect(csv).toContain('"10000","BBB-0002","BBB-0002","Valid","2"')
+  expect(csv).toContain('"10000","BBB-0002","BBB-0002","Valid format","2"')
 })

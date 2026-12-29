@@ -26,7 +26,7 @@ test('filters across pages and downloads all matches locally', async ({
   const file = await download
   const content = await readFile(await file.path(), 'utf8')
   expect(content.split('\r\n')).toHaveLength(31)
-  expect(content).toContain('"59","AAA-0001","AAA-0001","Valid","1"')
+  expect(content).toContain('"59","AAA-0001","AAA-0001","Valid format","1"')
   expect(content).not.toContain('BBB-0002')
   await page.getByRole('combobox', { name: 'Format' }).selectOption('Invalid')
   await expect(save).toBeDisabled()
