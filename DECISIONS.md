@@ -1,5 +1,11 @@
 # Engineering decisions
 
+## Module 08
+
+Compute duplicate references from the whole batch before filtering. This keeps every repeat tied to its original line. Use one list for the match count, pagination and CSV so the download includes matches on later pages. Keep summary totals batch-wide.
+
+Generate the UTF-8 CSV on demand in the browser. Quote every field, double embedded quotes and prefix risky cell starts with an apostrophe. Keep all digits in the file and document spreadsheet import settings for numeric text.
+
 ## Module 07 · 2026-12-29
 
 Use FileSure’s documented free examples for an optional demonstration. A government snapshot cannot prove current standing and the sandbox cannot check arbitrary IDs. Keep format results independent. One published sample per family limits exposure and avoids a discovery request. A new sample requires deliberate review of the public contract.

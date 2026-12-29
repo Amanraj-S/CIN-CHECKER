@@ -1,6 +1,6 @@
 # CIN Checker
 
-**Module 07 · Optional FileSure sandbox lookup** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
+**Module 08 · Search, filters, duplicates and CSV export** · Independent recruitment assignment for FileSure India. No affiliation or endorsement implied.
 
 A finance professional with a mixed list of Indian company and LLP identifiers should be able to find errors, see the original line and understand what each number encodes. The planned public page requires no login.
 
@@ -13,6 +13,14 @@ A finance professional with a mixed list of Indian company and LLP identifiers s
 |AAA1234|Invalid · insert a hyphen after the third letter|
 
 These are format examples. They make no claim about registration. **Check IDs** stays in the browser. **Check Registry** sends one selected, format-valid CIN or LLPIN through a server to FileSure's free sandbox. FileSure reports whether it has that record in its sandbox. A missing record is no evidence of fraud.
+
+## Find and export results
+
+After **Check IDs**, search by partial ID, state, listing or company type. Combine the search with format, entity and duplicate filters. Review shows valid rows with warnings. Invalid rows have no decoded entity, so choose All entities to see them.
+
+**Duplicate groups** shows the first occurrence and all repeats. **Repeats only** excludes the first occurrence. **First only** keeps one row per normalized ID, including IDs seen once. Line numbers always refer to the original input.
+
+**Export CSV** downloads all matching rows across pages in input order. **Reset filters** restores the full batch for export. The file includes local format checks and decoded fields. Import number codes and serials as text to keep leading zeros. Formula-like cells receive a protective apostrophe.
 
 ## Review locally
 

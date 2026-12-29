@@ -1,4 +1,6 @@
-import { useState, useRef, useEffect } from 'react'
+import { useState, useRef, useEffect, useMemo } from 'react'
+import { defaultFilters, filterRows, type Filters } from '../domain/results'
+import { ResultTools } from './ResultTools'
 import {
   ChevronDown,
   ChevronLeft,
@@ -126,13 +128,27 @@ function ResultRow({ row }: { row: BatchRow }) {
 export function Results({ batch }: { batch: Batch }) {
   const [page, setPage] = useState(1)
   const heading = useRef<HTMLHeadingElement>(null)
-  const pages = Math.ceil(batch.total / pageSize)
+  const [filters, setFilters] = useState(defaultFilters)
+  const matches = useMemo(
+    () => filterRows(batch.rows, filters),
+    [batch, filters],
+  )
+  const pages = Math.ceil(matches.length / pageSize)
   const start = (page - 1) * pageSize
-  const visible = batch.rows.slice(start, start + pageSize)
-  useEffect(() => {
+  const visible = matches.slice(start, start + pageSize)
+  function updateFilters(next: Filters) {
+    setFilters(next)
+    setPage(1)
+  }
+  function changePage(next: number) {
+    setPage(next)
+    focusResults()
+  }
+  function focusResults() {
     heading.current?.focus()
     heading.current?.scrollIntoView?.({ block: 'start' })
-  }, [page, batch])
+  }
+  useEffect(focusResults, [batch])
   return (
     <section aria-labelledby="results-heading" className="mt-8 min-w-0">
       <div className="flex flex-wrap items-center justify-between gap-2">
@@ -144,7 +160,7 @@ export function Results({ batch }: { batch: Batch }) {
         >
           Results
           <span className="sr-only">
-            , page {page} of {pages}
+            {pages ? `, page ${page} of ${pages}` : ', no matches'}
           </span>
         </h2>
         <a href="#identifiers" className="action text-primary">
@@ -171,21 +187,29 @@ export function Results({ batch }: { batch: Batch }) {
           </div>
         ))}
       </dl>
-      <table className="results w-full table-fixed text-left text-sm">
-        <caption className="sr-only">Format results by input line</caption>
-        <thead className="bg-tint text-slate-700">
-          <tr>
-            <th className="w-16">Line</th>
-            <th>Identifier</th>
-            <th className="w-26">Entity</th>
-            <th className="w-26">Format</th>
-            <th className="w-40 text-right">Actions</th>
-          </tr>
-        </thead>
-        {visible.map((row) => (
-          <ResultRow key={row.line} row={row} />
-        ))}
-      </table>
+      <ResultTools
+        filters={filters}
+        change={updateFilters}
+        rows={matches}
+        total={batch.total}
+      />
+      {visible.length > 0 && (
+        <table className="results w-full table-fixed text-left text-sm">
+          <caption className="sr-only">Format results by input line</caption>
+          <thead className="bg-tint text-slate-700">
+            <tr>
+              <th className="w-16">Line</th>
+              <th>Identifier</th>
+              <th className="w-26">Entity</th>
+              <th className="w-26">Format</th>
+              <th className="w-40 text-right">Actions</th>
+            </tr>
+          </thead>
+          {visible.map((row) => (
+            <ResultRow key={row.line} row={row} />
+          ))}
+        </table>
+      )}
       {pages > 1 && (
         <nav
           aria-label="Result pages"
@@ -195,7 +219,7 @@ export function Results({ batch }: { batch: Batch }) {
             aria-label="Previous page"
             className="action px-2 text-primary"
             disabled={page === 1}
-            onClick={() => setPage(page - 1)}
+            onClick={() => changePage(page - 1)}
           >
             <ChevronLeft size={18} />
             Prev
@@ -206,7 +230,7 @@ export function Results({ batch }: { batch: Batch }) {
               aria-label="Page"
               className="min-h-11 rounded-lg border border-muted bg-white px-1"
               value={page}
-              onChange={(e) => setPage(Number(e.target.value))}
+              onChange={(e) => changePage(Number(e.target.value))}
             >
               {Array.from({ length: pages }, (_, i) => (
                 <option key={i}>{i + 1}</option>
@@ -218,7 +242,7 @@ export function Results({ batch }: { batch: Batch }) {
             aria-label="Next page"
             className="action px-2 text-primary"
             disabled={page === pages}
-            onClick={() => setPage(page + 1)}
+            onClick={() => changePage(page + 1)}
           >
             Next
             <ChevronRight size={18} />

@@ -1,6 +1,6 @@
 # Assignment coverage
 
-Module 06 checks [R01–R05](../TESTING.md#module-06) cover M01–M09 at the local interface. E03 includes duplicate indicators and E04 includes individual copy. Filtering, search and CSV remain scheduled for Module 08.
+Module 06 checks [R01–R05](../TESTING.md#module-06) cover M01–M09 at the local interface. [Module 08](../TESTING.md#module-08) covers E03 and E04 across pages.
 
 Module 05 connects [Input](../src/components/Input.tsx) to the engine. [H1–H5](../TESTING.md#module-05) cover M01, E02 and the input portion of M02, M03, M09 and E05. Complete results and device acceptance remain scheduled.
 
@@ -33,6 +33,6 @@ Module 03 implements the domain portion of M01–M08 and E03. See [V1–V5](../T
 |---|---|---|---|---|
 |E01|Optional registry|api/registry.ts|[Module 07](../TESTING.md#module-07) fixtures and browser checks|F1, genuine lookup and public permission pending|
 |E02|Sample, clear, counters, privacy|src/components/Input.tsx|H1–H5|PASS in component and Chromium checks|
-|E03|Duplicates, search, filters, summary|src/components/Results.tsx|T03 T05 T07 counts|R01 passed for duplicate labels and totals|
-|E04|Copy and safe CSV|src/components/Results.tsx and planned export|R03 T06|Copy tested with stubs, export pending|
+|E03|Duplicates, search, filters, summary|src/domain/results.ts and src/components/Results.tsx|T03 T05 T07 counts|R01 and F08 cover line references and filtered counts|
+|E04|Copy and safe CSV|src/components/Results.tsx and src/domain/csv.ts|R03 T06|Copy tested with stubs, C08 covers export|
 |E05|Security and accessibility|server/ and src/components/|T04 T05 T06 T07 audit|Registry guards tested locally, site-wide review pending|

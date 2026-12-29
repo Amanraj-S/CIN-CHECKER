@@ -1,5 +1,9 @@
 # Changelog
 
+## 2026-12-29 · Module 08
+
+Added result search, format and entity filters, three duplicate views and CSV download for all matching lines. Filtering returns to page one and preserves input order.
+
 ## 2026-12-29 · Module 07
 
 Added an optional FileSure sandbox action for two published IDs, server-only credentials, bounded requests, response validation, separate registry messages, an MCA link and isolated regression tests. Updated sample data and privacy copy. Public access remains disabled.

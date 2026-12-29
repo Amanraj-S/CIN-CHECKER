@@ -1,5 +1,19 @@
 # Verification record
 
+## Module 08
+
+All eight Playwright checks passed in Chromium on the configured ports. The initial export test timed out matching a label containing select options. It now targets the accessible combobox name. An isolated rerun used a different port from the registry test's fixed URL. The final run used the standard configuration.
+
+2026-12-29 · Windows · npm run test:coverage passed 146 tests. Vitest measured 85.71% lines and 91.16% branches. Production build, typecheck, lint and npm audit passed with zero reported vulnerabilities.
+
+|ID|Case|Expected and observed|Result|
+|---|---|---|---|
+|F08|[Combined filters](tests/tools.test.ts), mixed case, blank lines, invalid repeats and unknown codes|First lines stay attached to repeats. Review includes valid rows with warnings. Filtering 10,000 alternating IDs for one repeated ID returns 4,999 repeats ending on line 10,000.|PASS|
+|C08|CSV quotes, leading zeros, tabs, formula characters, Unicode prefixes and filtered export|Escaped fields retain embedded quotes and digits. Risky cells start with an apostrophe. The 4,999 matches produce 4,999 data records.|PASS|
+|W08|[Chromium download](tests/e2e/export.spec.ts) starting on page three|Search retains focus and resets pagination. CSV contains 29 matching repeats across two pages. Empty results disable export. Reset restores 61 rows. No requests during filtering or download.|PASS|
+
+Spreadsheet checks cover generated file contents. Manual Excel and LibreOffice imports remain open.
+
 ## Module 07
 
 2026-12-29 · Windows · 131 Vitest and 6 Chromium checks passed, zero failed or blocked on final runs. One separate authenticated smoke test deferred to the owner. No genuine key or provider traffic. Public deployment excluded.
