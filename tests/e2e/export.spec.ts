@@ -35,3 +35,16 @@ test('filters across pages and downloads all matches locally', async ({
   await expect(page.getByText('61 of 61 results')).toBeVisible()
   expect(requests).toEqual([])
 })
+
+test('preview sends restrictive security headers', async ({ page }) => {
+  const response = await page.goto('/')
+  expect(response?.headers()['content-security-policy']).toContain(
+    "object-src 'none'",
+  )
+  expect(response?.headers()['x-content-type-options']).toBe('nosniff')
+  expect(response?.headers()['referrer-policy']).toBe(
+    'strict-origin-when-cross-origin',
+  )
+  expect(response?.headers()['permissions-policy']).toContain('camera=()')
+  expect(response?.headers()['x-frame-options']).toBe('DENY')
+})

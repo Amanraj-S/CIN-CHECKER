@@ -9,7 +9,33 @@ export default defineConfig({
     process.env.CIN_TEST_SERVER === 'true'
       ? 'node_modules/.vite-e2e'
       : undefined,
-  plugins: [localRegistry(), react(), tailwindcss()],
+  plugins: [
+    localRegistry(),
+    react(),
+    tailwindcss(),
+    {
+      name: 'security-headers',
+      configurePreviewServer(server) {
+        server.middlewares.use((_request, response, next) => {
+          response.setHeader(
+            'Content-Security-Policy',
+            "default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'self'; object-src 'none'; base-uri 'none'; form-action 'self'; frame-ancestors 'none'",
+          )
+          response.setHeader('X-Content-Type-Options', 'nosniff')
+          response.setHeader(
+            'Referrer-Policy',
+            'strict-origin-when-cross-origin',
+          )
+          response.setHeader(
+            'Permissions-Policy',
+            'camera=(), microphone=(), geolocation=()',
+          )
+          response.setHeader('X-Frame-Options', 'DENY')
+          next()
+        })
+      },
+    },
+  ],
   test: {
     environment: 'jsdom',
     include: ['tests/**/*.test.{ts,tsx}'],

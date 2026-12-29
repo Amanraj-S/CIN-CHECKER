@@ -1,4 +1,4 @@
-# Controls to implement and verify
+# Security controls
 
 Module 07 implements the registry controls below. Site-wide hardening, cross-instance tests and deployment review remain open.
 
@@ -15,6 +15,10 @@ Public access defaults off. Before setting FILESURE_PUBLIC_SANDBOX_ENABLED to tr
 |Script injection|Render plain text via React. No HTML injection. Plan same-origin CSP for script, style and connect, deny objects, base changes and framing. Set nosniff, no-referrer, restrictive Permissions-Policy and HTTPS transport policy after domain review.|Test hostile rows, production headers and blocked external scripts.|
 |Spreadsheet formulas|Quote and escape every CSV cell. Neutralize formula prefixes including =, +, -, @ and leading control characters after whitespace checks. Preserve raw text inside the app.|Open adversarial fixtures in supported spreadsheet clients. Verify zeros and re-import behavior.|
 |Supply chain|Lock versions, review lifecycle scripts and audit before release. No real secrets in CI.|Clean install, dependency audit, staged diff and artifact scan.|
+
+## Module 09 controls
+
+Production Vercel responses and the local production preview set CSP, nosniff, referrer, permissions and frame headers. The Vercel policy also requires HTTPS. The asset audit checks built JavaScript and CSS for server credential markers and applies a 100 KiB combined gzip budget. It does not scan deployment logs or Vercel project settings.
 
 See [OWASP CSV guidance](https://owasp.org/www-community/attacks/CSV_Injection) and [API resource limits](https://owasp.org/API-Security/editions/2023/en/0xa4-unrestricted-resource-consumption/). Ignore patterns do not protect already tracked files. A test prefix alone cannot authenticate a key. Platform logs and public display rights require separate verification.
 

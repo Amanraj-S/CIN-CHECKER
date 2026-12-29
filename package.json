@@ -17,7 +17,8 @@
     "format:check": "prettier --check .",
     "test": "vitest run",
     "test:coverage": "vitest run --coverage",
-    "test:e2e": "playwright test"
+    "test:e2e": "playwright test",
+    "security:audit": "npm run build && node scripts/security-audit.mjs"
   },
   "dependencies": {
     "@vercel/firewall": "2.0.2",
