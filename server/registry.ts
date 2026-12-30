@@ -90,11 +90,18 @@ async function lookup(
   try {
     const result = await fetch('https://api.filesure.in/v1/companies/' + id, {
       headers: { 'x-api-key': key, accept: 'application/json' },
-      redirect: 'error',
+      redirect: 'manual',
       signal,
       cache: 'no-store',
     })
     httpStatus = result.status
+
+    // Reject upstream redirects without forwarding API credentials.
+    if (result.status >= 300 && result.status < 400) {
+      void result.body?.cancel().catch(() => {})
+      return unavailable('unexpected upstream redirect')
+    }
+
     const type = result.headers.get('content-type')?.split(';')[0]?.trim()
     if (
       type === 'application/json' ||
