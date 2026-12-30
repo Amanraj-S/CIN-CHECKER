@@ -19,4 +19,4 @@ Module 11 is the current review gate. Stop after each module for owner review. E
 |13|Release notes, docs/deployment.md, original exports and disclosure review|
 |14|Separate owner authorization after passing release gates, Netlify deployment and signed-out HTTPS smoke tests|
 
-Review categories are AI steering 35, architecture 20, functionality 20, presentation 15 and design 10. No score assigned. The [Antigravity transcript](../Antigravity_CHAT_HISTORY.md) is in the repository root. The owner provides the video.
+Review categories are AI steering 35, architecture 20, functionality 20, presentation 15 and design 10. No score assigned. The [Antigravity transcript](../ai-chats/Antigravity_CHAT_HISTORY.md) is in the `ai-chats` folder. The owner provides the video.

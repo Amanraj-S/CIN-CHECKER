@@ -114,4 +114,9 @@ Use `npm run preview` to inspect dist locally. GitHub Actions runs the checks on
 - [Delivery plan](docs/development-plan.md) · [Requirement coverage](docs/requirements-traceability.md)
 - [Decisions](DECISIONS.md) · [Testing](TESTING.md) · [Bugs](BUGS.md) · [Changes](CHANGELOG.md) · [Contributor instructions](AGENTS.md)
 
-The [Antigravity chat history](Antigravity_CHAT_HISTORY.md) is stored at the repository root.
+## AI conversation history
+
+- [Antigravity chat history](ai-chats/Antigravity_CHAT_HISTORY.md)
+- [ChatGPT project conversation](ai-chats/chatgpt-export-cin-checker-project-2026-12-30.md)
+- [Codex conversation (privacy-filtered public copy)](ai-chats/codex-cin-checker-full-chat-public.md)
+- [Gemini project conversation](ai-chats/gemini-export-cin-checker-2026-12-30.md)
