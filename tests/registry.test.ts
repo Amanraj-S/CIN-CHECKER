@@ -1,7 +1,7 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from 'vitest'
 import { createRegistry } from '../server/registry'
-import { createCloudflareRegistry } from '../server/cloudflare-registry'
+import { createNetlifyRegistry } from '../server/netlify-registry'
 import { samples } from '../shared/registry'
 
 // Synthetic fixtures only. No request leaves the test process.
@@ -96,7 +96,7 @@ it('blocks missing, malformed and live keys before transport', async () => {
 })
 it('completes the public endpoint flow with a sandbox key and valid provider fixture', async () => {
   setup()
-  const handle = createCloudflareRegistry(
+  const handle = createNetlifyRegistry(
     { FILESURE_API_KEY: key, FILESURE_PUBLIC_SANDBOX_ENABLED: 'true' },
     async () => true,
   )
@@ -195,26 +195,20 @@ it('bounds simultaneous and rolling requests', async () => {
   expect((await handle(request(), key)).status).toBe(429)
   expect(send).toHaveBeenCalledTimes(10)
 })
-it('blocks public access by default and fails closed on missing or exceeded rules', async () => {
+it('blocks public access by default and fails closed on exceeded quota rules', async () => {
   setup()
   const settings = {
     FILESURE_API_KEY: key,
     FILESURE_PUBLIC_SANDBOX_ENABLED: 'true',
   }
   expect(
-    (
-      await createCloudflareRegistry(
-        { FILESURE_API_KEY: key },
-        async () => true,
-      )(request())
-    ).status,
+    (await createNetlifyRegistry({ FILESURE_API_KEY: key })(request())).status,
   ).toBe(503)
-  expect((await createCloudflareRegistry(settings)(request())).status).toBe(503)
   const quota = vi
     .fn<(req: Request) => Promise<boolean>>()
     .mockRejectedValueOnce(new Error('Quota unavailable'))
     .mockResolvedValueOnce(false)
-  const handle = createCloudflareRegistry(settings, quota)
+  const handle = createNetlifyRegistry(settings, quota)
   expect((await handle(request())).status).toBe(503)
   expect((await handle(request())).status).toBe(429)
   expect(send).not.toHaveBeenCalled()

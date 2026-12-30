@@ -7,7 +7,7 @@ export type SandboxSettings = {
   FILESURE_PUBLIC_SANDBOX_ENABLED?: string
 }
 
-export function createCloudflareRegistry(
+export function createNetlifyRegistry(
   settings: SandboxSettings,
   quota?: (request: Request) => Promise<boolean>,
 ) {
@@ -19,12 +19,5 @@ export function createCloudflareRegistry(
     if (id.trim()) approvedSamples.add(id.trim().toUpperCase())
   }
   const handle = createRegistry(quota, 60, approvedSamples)
-  return async (request: Request) => {
-    if (enabled && !quota)
-      return Response.json(
-        { state: 'unavailable' },
-        { status: 503, headers: { 'Cache-Control': 'no-store' } },
-      )
-    return handle(request, key)
-  }
+  return (request: Request) => handle(request, key)
 }

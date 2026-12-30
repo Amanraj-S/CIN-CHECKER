@@ -4,9 +4,7 @@ coverage/
 playwright-report/
 test-results/
 .env
-.dev.vars
-.dev.vars.*
-.wrangler/
+.netlify/
 .env.*
 !.env.example
 *.pem

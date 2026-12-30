@@ -6,7 +6,7 @@ import globals from 'globals'
 export default [
   {
     ignores: [
-      '.wrangler/**',
+      '.netlify/**',
       'dist/**',
       'coverage/**',
       'test-results/**',
