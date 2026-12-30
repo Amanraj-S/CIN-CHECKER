@@ -1,6 +1,6 @@
-# Proposed architecture
+# Architecture
 
-A static React page owns the input. A Cloudflare Worker mediates sandbox access. The Durable Object holds only short-lived request counters.
+React handles input and format checks in the browser. Netlify serves the static build and routes individual FileSure lookups to a Netlify Function.
 
 ```mermaid
 flowchart TD
@@ -13,8 +13,8 @@ flowchart TD
   G --> H[Local copy or safe CSV]
   G --> I{Explicit Check Registry}
   I -->|Unsupported| J[Explain limits and link to MCA]
-  I -->|One allowed ID| K[POST /api/registry]
-  K --> L{Limits, Zod, rules, allowlist, test key}
+  I -->|One selected ID| K[POST /api/registry]
+  K --> L{Limits, schema, format and sandbox key}
   L -->|Denied| M[Safe status]
   L -->|Allowed| N[FileSure company GET]
   N --> O[Validate response and select fields]
@@ -38,14 +38,14 @@ src/
   registry/            browser client and status display
   utils/               export, search and clipboard
 shared/                safe registry contract and sample IDs
-worker/index.ts       Cloudflare HTTP entry, static assets and shared limits
-server/cloudflare-registry.ts  Sandbox settings and registry guard
+netlify/functions/registry.mts  Netlify route and rate limit
+server/netlify-registry.ts     Runtime settings and public sandbox switch
 server/                secrets, quotas, upstream client and schemas
 tests/                 unit, component, server fixtures and e2e
 .github/workflows/     credential-free CI
 ```
 
-Domain code imports neither React nor server configuration. The browser parses batches. The server accepts only two exact normalized sample IDs. Shared files contain no secrets. The function validates a strict JSON object with one id string. Reject arrays, extra fields and invalid IDs. The response contains a status and optional validated display fields only.
+The browser parses batches. Domain code imports neither React nor server configuration. Shared files contain no secrets. The function accepts only a JSON object with a single `id` string and rejects arrays, extra fields and malformed IDs. FileSure determines which records the sandbox contains.
 
 Keep the raw batch in memory. Derive totals from all rows, filtered counts from matches and render one page. Key rows by batch revision and line. Editing invalidates prior results, aborts requests and ignores late completions. Coalesce repeated lookups per normalized ID within that revision.
 
@@ -61,6 +61,6 @@ The [batch entry points](../src/domain/batch.ts) share normalization and routing
 
 ## Module 07 implementation
 
-[RegistryProvider](../src/components/Registry.tsx) holds one in-flight request and shares results for duplicate IDs. The public Worker checks the approved sandbox list before each outbound lookup. The browser abandons a request after eight seconds. Clearing or editing unmounts the provider.
+[RegistryProvider](../src/components/Registry.tsx) holds one in-flight request and shares results for duplicate IDs. The browser abandons a request after eight seconds. Clearing or editing unmounts the provider.
 
-The loopback [Vite middleware](../server/local.ts) and [Cloudflare Worker](../worker/index.ts) share a [request handler](../server/registry.ts). POST /api/registry accepts one approved sandbox CIN or LLPIN in a JSON field named id. The server checks the format before credentials, applies quotas and calls the fixed master data endpoint. Only approved sandbox identifiers reach FileSure. The response contains a state and, on success, a name and optional status. There is no shared result store.
+The local [Vite middleware](../server/local.ts) and deployed [Netlify Function](../netlify/functions/registry.mts) share the [registry handler](../server/registry.ts). Each `POST /api/registry` accepts one CIN or LLPIN in the JSON field `id`. The handler checks the request origin, format, sandbox key and limits before calling FileSure. The [Netlify adapter](../server/netlify-registry.ts) enables the lookup only when configured. The response contains a state and, on success, a name and optional status. There is no shared result store.

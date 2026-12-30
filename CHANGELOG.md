@@ -1,6 +1,10 @@
 # Changelog
 
-## Cloudflare hosting
+## Netlify hosting
+
+Netlify now serves the static site and handles `POST /api/registry` through a Netlify Function. FileSure determines sandbox coverage for each selected, format-valid CIN or LLPIN. The server rejects redirects and keeps the sandbox key in the function environment. See [Netlify hosting](README.md#netlify-hosting).
+
+## Cloudflare hosting (superseded)
 
 Moved the same-origin FileSure sandbox route to a Worker with static assets and a SQLite-backed Durable Object for shared limits. Credentials stay in runtime secrets. Public lookup defaults off.
 
