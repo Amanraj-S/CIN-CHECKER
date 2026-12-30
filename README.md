@@ -55,7 +55,7 @@ Check up to **10,000 nonblank IDs** per batch. Results show 25 rows at a time. E
 
 1. In the project root, open `.env.local`. On a fresh checkout copy `.env.example` to `.env.local` first. Paste your **free sandbox** key after `FILESURE_API_KEY=`. Keep public access disabled. Never put the key in source code, a browser field, Git or chat.
 2. Restart `npm run dev` and open the localhost URL. The static preview has no registry server.
-3. Choose **Try sample data → Check IDs → Details → Check Registry** on one of the supported sandbox samples. Each lookup sends only the selected ID. The Netlify Function checks the approved sample list before FileSure receives the selected ID. Line 4 of sample data is invalid.
+3. Choose **Try sample data → Check IDs → Details → Check Registry** on a valid CIN or LLPIN. Each lookup sends only the selected ID. The Netlify Function validates the format and forwards it to FileSure's free sandbox, which determines whether the record is available. Line 4 of sample data is invalid.
 4. If configuration is unavailable, check the filename, restart the server and verify the sandbox credentials and access. No retries run automatically. Local validation still works.
 
 The sandbox cannot establish live registration. Use [MCA](https://www.mca.gov.in/) for company or LLP master data. The public function stays off pending provider permission and platform checks. See [security controls](docs/security-performance.md).
@@ -91,7 +91,7 @@ Use `npm run preview` to inspect dist locally. GitHub Actions runs the checks on
 
 ## Netlify hosting
 
-`netlify.toml` builds the static site into `dist` and serves `POST /api/registry` through [registry.mts](netlify/functions/registry.mts). Set `FILESURE_API_KEY` (sandbox `fsk_test_` key) and `FILESURE_PUBLIC_SANDBOX_ENABLED=true` in Netlify environment variables scoped to **Functions** / **Runtime**. Optionally set `FILESURE_SANDBOX_IDS` to a comma-separated list of additional approved sandbox IDs. Public lookup defaults off when the flag is not `true`.
+`netlify.toml` builds the static site into `dist` and serves `POST /api/registry` through [registry.mts](netlify/functions/registry.mts). Set `FILESURE_API_KEY` (sandbox `fsk_test_` key) and `FILESURE_PUBLIC_SANDBOX_ENABLED=true` in Netlify environment variables scoped to **Functions** / **Runtime**. Any format-valid CIN or LLPIN is forwarded to FileSure's free sandbox, which decides whether the record is supported. Public lookup defaults off when the flag is not `true`.
 
 ## Reading guide
 

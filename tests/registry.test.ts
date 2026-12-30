@@ -133,6 +133,29 @@ it('checks any valid CIN from the supplied sandbox list', async () => {
     expect.anything(),
   )
 })
+it('forwards any valid CIN on Netlify without a hardcoded allowlist', async () => {
+  setup()
+  const id = 'U80902MH2012PTC258559'
+  const handle = createNetlifyRegistry({
+    FILESURE_API_KEY: key,
+    FILESURE_PUBLIC_SANDBOX_ENABLED: 'true',
+  })
+  send.mockResolvedValueOnce(Response.json(fixture(id)))
+  const found = await handle(request(JSON.stringify({ id })))
+  expect(found.status).toBe(200)
+  expect(await found.json()).toMatchObject({ state: 'found', name: 'Fixture' })
+  send.mockResolvedValueOnce(
+    Response.json(
+      { error: { code: 'SANDBOX_ONLY', message: 'private' }, meta },
+      { status: 403 },
+    ),
+  )
+  const unsupported = await handle(
+    request(JSON.stringify({ id: 'U22211PN1872PTC000006' })),
+  )
+  expect(unsupported.status).toBe(403)
+  expect(await unsupported.json()).toEqual({ state: 'unsupported' })
+})
 it.each([
   [401, 'INVALID_KEY', 'configuration'],
   [403, 'NO_ACCESS', 'configuration'],
