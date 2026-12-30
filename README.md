@@ -23,12 +23,10 @@ A finance professional with a mixed list of Indian company and LLP identifiers s
 
 ### Try a registry check
 
-Download the [FileSure sandbox Excel workbook](filesure-sandbox-ids.xlsx) and open the **IDs** sheet. It contains 52 sample IDs. Choose either method to load them into the checker.
-
-- **Paste from Excel** — Copy cells `A2:A53` and paste them into **Paste IDs**.
-- **Import CSV** — With **IDs** selected in Excel, choose **Save As → CSV UTF-8 (Comma delimited)**. Save only the active sheet. In CIN Checker, choose **Import CSV** and select the saved `.csv` file. Confirm that the first row contains column headers.
-
-Click **Check IDs**, open **Details** for a valid row, then click **Check Registry**. Each click looks up just that ID.
+1. [Download the FileSure sandbox CSV](https://github.com/Amanraj-S/CIN-CHECKER/raw/refs/heads/main/filesure-sandbox-ids.csv) with 52 sample IDs.
+2. In CIN Checker, choose **Import CSV** and select `filesure-sandbox-ids.csv`. The first row is the `CIN/LLPIN` column header.
+3. Click **Check IDs** to validate all 52 formats locally.
+4. Open **Details** for a valid row and click **Check Registry** to look up that ID in the FileSure sandbox. Repeat for any other row you want to check.
 
 ## Find and export results
 
