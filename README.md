@@ -14,7 +14,14 @@ A finance professional with a mixed list of Indian company and LLP identifiers s
 |AAA-1234|Valid LLPIN · LLP · listing, state, year and company type unavailable|
 |AAA1234|Invalid · insert a hyphen after the third letter|
 
-These are format examples. They make no claim about registration. **Check IDs** stays in the browser. **Check Registry** sends one selected sandbox CIN or LLPIN through a server to FileSure's free sandbox. FileSure reports whether it has that record in its sandbox. A missing record is no evidence of fraud.
+## Format validation and registry checks
+
+1. **Check IDs** validates the format of each CIN or LLPIN in your browser. **Valid format** means the ID follows the expected structure. It does not confirm registration.
+2. **Check Registry** looks up one selected ID in the FileSure sandbox through our server. FileSure returns test data when a matching record is available. A missing sandbox record says nothing about live registration.
+
+### Try a registry check
+
+Open the [FileSure sandbox test IDs](filesure-sandbox-ids.txt) and copy one or more IDs into **Paste IDs**, one per line. Click **Check IDs**, open **Details** for a valid row, then click **Check Registry**. Repeat for each record you want to look up.
 
 ## Find and export results
 
