@@ -73,6 +73,20 @@ async function lookup(
   pause: (seconds: number) => void,
 ) {
   const signal = AbortSignal.timeout(5000)
+  let stage = 'fetch'
+  let httpStatus: number | undefined
+  let mediaType = 'unknown'
+  // Keep identifiers, headers, raw exceptions and provider data out of logs.
+  function unavailable(reason: string, fields?: string[]) {
+    console.warn('FileSure lookup failed', {
+      stage,
+      httpStatus,
+      mediaType,
+      reason,
+      fields,
+    })
+    return reply('unavailable', 502)
+  }
   try {
     const result = await fetch('https://api.filesure.in/v1/companies/' + id, {
       headers: { 'x-api-key': key, accept: 'application/json' },
@@ -80,6 +94,14 @@ async function lookup(
       signal,
       cache: 'no-store',
     })
+    httpStatus = result.status
+    const type = result.headers.get('content-type')?.split(';')[0]?.trim()
+    if (
+      type === 'application/json' ||
+      type === 'text/html' ||
+      type === 'text/plain'
+    )
+      mediaType = type
     if (result.status === 429) {
       const raw = result.headers.get('retry-after')
       const seconds =
@@ -91,8 +113,10 @@ async function lookup(
       return reply('limited', 429, delay)
     }
     if (result.status === 401) return reply('configuration', 503)
+    stage = 'read'
     const body = await readJson(result, 2 * 1024 * 1024)
     if (result.status !== 200) {
+      stage = 'provider'
       const code = problem.safeParse(body).data?.error.code
       if (result.status === 404 && code === 'NOT_FOUND')
         return reply('missing', 404)
@@ -100,21 +124,45 @@ async function lookup(
         return reply('unsupported', 403)
       if (result.status === 403 && code === 'NO_ACCESS')
         return reply('configuration', 503)
-      return reply('unavailable', 502)
+      return unavailable('unexpected status or error format')
     }
+    stage = 'validation'
     const { data } = record.parse(body)
     const details = data.masterData.companyData
-    if (data.cin !== id || details.CIN !== id) return reply('unavailable', 502)
+    if (data.cin !== id) return unavailable('data.cin mismatch')
+    if (details.CIN !== id) return unavailable('companyData.CIN mismatch')
     return reply({
       state: 'found',
       name: data.company,
       status: details.status ?? details.llpStatus ?? undefined,
     })
   } catch (error) {
-    return signal.aborted ||
+    if (
+      signal.aborted ||
       (error instanceof Error && error.name === 'TimeoutError')
-      ? reply('timeout', 504)
-      : reply('unavailable', 502)
+    )
+      return reply('timeout', 504)
+    if (error instanceof z.ZodError)
+      return unavailable(
+        'invalid response',
+        error.issues
+          .slice(0, 8)
+          .map((issue) => issue.path.join('.') + ':' + issue.code),
+      )
+    if (error instanceof RangeError) return unavailable('size limit exceeded')
+    if (error instanceof SyntaxError) return unavailable('invalid JSON')
+    if (error instanceof Error && stage === 'fetch') {
+      if (/cache mode|cache field/i.test(error.message))
+        return unavailable('unsupported fetch cache option')
+      if (/redirect/i.test(error.message))
+        return unavailable('redirect blocked')
+      if (/DNS/i.test(error.message)) return unavailable('DNS failure')
+      if (/TLS|certificate/i.test(error.message))
+        return unavailable('TLS failure')
+    }
+    return unavailable(
+      error instanceof TypeError ? 'TypeError' : 'unexpected exception',
+    )
   }
 }
 
