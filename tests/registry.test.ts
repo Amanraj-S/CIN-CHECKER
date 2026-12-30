@@ -59,7 +59,7 @@ it.each(samples)('returns only selected fields for %s', async (id) => {
     'https://api.filesure.in/v1/companies/' + id,
     expect.objectContaining({
       headers: expect.objectContaining({ 'x-api-key': key }),
-      redirect: 'error',
+      redirect: 'manual',
       signal: expect.any(AbortSignal),
     }),
   )
@@ -114,7 +114,7 @@ it('completes the public endpoint flow with a sandbox key and valid provider fix
     `https://api.filesure.in/v1/companies/${samples[0]}`,
     expect.objectContaining({
       headers: expect.objectContaining({ 'x-api-key': key }),
-      redirect: 'error',
+      redirect: 'manual',
     }),
   )
 })
