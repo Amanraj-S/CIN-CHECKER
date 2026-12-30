@@ -87,6 +87,11 @@
   .editor {
     height: clamp(8rem, 24vh, 14rem);
   }
+  @media (width < 40rem) and (height <= 600px) {
+    .editor {
+      height: 6rem;
+    }
+  }
   .editor textarea:focus-visible {
     outline: none;
   }

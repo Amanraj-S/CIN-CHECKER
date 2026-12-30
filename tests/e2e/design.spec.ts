@@ -19,15 +19,14 @@ for (const width of [320, 768, 1440]) {
     await expect(page.getByRole('tab', { name: 'Paste IDs' })).toBeFocused()
     await page.keyboard.press('Tab')
     await expect(page.getByRole('tab', { name: 'Import CSV' })).toBeFocused()
-    await page.keyboard.press('Shift+Tab')
-    await page.keyboard.press('Space')
     await page.keyboard.press('Tab')
     await expect(
       page.getByRole('button', { name: 'Try sample data' }),
     ).toBeFocused()
-    await page.keyboard.press('Tab')
+    await page.keyboard.press('Enter')
     await expect(page.getByRole('textbox')).toBeFocused()
     await page.keyboard.press('Tab')
+    await expect(page.getByRole('button', { name: 'Clear' })).toBeFocused()
     await page.keyboard.press('Tab')
     await expect(button).toBeFocused()
     await page.keyboard.press('Enter')
@@ -44,7 +43,9 @@ for (const width of [320, 768, 1440]) {
       page.locator('dd').getByText('056386', { exact: true }),
     ).toBeVisible()
     await page.getByRole('button', { name: 'Details for line 2' }).click()
-    await expect(page.getByText('Serial number', { exact: true })).toBeVisible()
+    await expect(
+      page.locator('dt').filter({ hasText: /^Serial number/ }),
+    ).toBeVisible()
     const controls = page.getByRole('button', { name: 'Details for line 2' })
     expect(
       await controls.evaluate((button) => {
