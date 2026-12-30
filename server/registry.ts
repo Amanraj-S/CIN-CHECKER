@@ -154,8 +154,12 @@ async function lookup(
     if (error instanceof Error && stage === 'fetch') {
       if (/cache mode|cache field/i.test(error.message))
         return unavailable('unsupported fetch cache option')
+      if (
+        /invalid redirect value|unsupported redirect mode/i.test(error.message)
+      )
+        return unavailable('runtime rejected redirect option')
       if (/redirect/i.test(error.message))
-        return unavailable('redirect blocked')
+        return unavailable('other redirect error')
       if (/DNS/i.test(error.message)) return unavailable('DNS failure')
       if (/TLS|certificate/i.test(error.message))
         return unavailable('TLS failure')
