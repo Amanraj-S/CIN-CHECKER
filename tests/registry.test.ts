@@ -1,11 +1,9 @@
 // @vitest-environment node
 import { afterEach, expect, it, vi } from 'vitest'
 import { createRegistry } from '../server/registry'
-import { createRenderRegistry } from '../server/render-registry'
-import { renderQuota } from '../server/render-quota'
+import { createCloudflareRegistry } from '../server/cloudflare-registry'
 import { samples } from '../shared/registry'
 
-vi.mock('../server/render-quota', () => ({ renderQuota: vi.fn() }))
 // Synthetic fixtures only. No request leaves the test process.
 const key = 'fsk_test_' + 'a'.repeat(48)
 const meta = { requestId: 'test' }
@@ -44,7 +42,6 @@ function setup() {
 }
 afterEach(() => {
   vi.unstubAllGlobals()
-  vi.unstubAllEnvs()
   vi.resetAllMocks()
 })
 
@@ -99,13 +96,13 @@ it('blocks missing, malformed and live keys before transport', async () => {
 })
 it('completes the public endpoint flow with a sandbox key and valid provider fixture', async () => {
   setup()
-  vi.stubEnv('FILESURE_API_KEY', key)
-  vi.stubEnv('FILESURE_PUBLIC_SANDBOX_ENABLED', 'true')
-  vi.stubEnv('REDIS_URL', 'redis://fixture')
-  vi.mocked(renderQuota).mockReturnValue(async () => true)
+  const handle = createCloudflareRegistry(
+    { FILESURE_API_KEY: key, FILESURE_PUBLIC_SANDBOX_ENABLED: 'true' },
+    async () => true,
+  )
   send.mockResolvedValue(Response.json(fixture(samples[0])))
 
-  const response = await createRenderRegistry()(request())
+  const response = await handle(request())
 
   expect(response.status).toBe(200)
   expect(await response.json()).toEqual({
@@ -200,20 +197,24 @@ it('bounds simultaneous and rolling requests', async () => {
 })
 it('blocks public access by default and fails closed on missing or exceeded rules', async () => {
   setup()
-  vi.stubEnv('FILESURE_API_KEY', key)
-  vi.stubEnv('FILESURE_PUBLIC_SANDBOX_ENABLED', 'false')
-  expect((await createRenderRegistry()(request())).status).toBe(503)
-  vi.stubEnv('FILESURE_PUBLIC_SANDBOX_ENABLED', 'true')
-  vi.stubEnv('REDIS_URL', '')
-  expect((await createRenderRegistry()(request())).status).toBe(503)
-  vi.stubEnv('REDIS_URL', 'redis://fixture')
-  vi.mocked(renderQuota).mockReturnValue(
-    vi
-      .fn<ReturnType<typeof renderQuota>>()
-      .mockRejectedValueOnce(new Error('Store offline'))
-      .mockResolvedValueOnce(false),
-  )
-  const handle = createRenderRegistry()
+  const settings = {
+    FILESURE_API_KEY: key,
+    FILESURE_PUBLIC_SANDBOX_ENABLED: 'true',
+  }
+  expect(
+    (
+      await createCloudflareRegistry(
+        { FILESURE_API_KEY: key },
+        async () => true,
+      )(request())
+    ).status,
+  ).toBe(503)
+  expect((await createCloudflareRegistry(settings)(request())).status).toBe(503)
+  const quota = vi
+    .fn<(req: Request) => Promise<boolean>>()
+    .mockRejectedValueOnce(new Error('Quota unavailable'))
+    .mockResolvedValueOnce(false)
+  const handle = createCloudflareRegistry(settings, quota)
   expect((await handle(request())).status).toBe(503)
   expect((await handle(request())).status).toBe(429)
   expect(send).not.toHaveBeenCalled()

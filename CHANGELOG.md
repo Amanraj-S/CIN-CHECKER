@@ -1,5 +1,9 @@
 # Changelog
 
+## Cloudflare hosting
+
+Moved the same-origin FileSure sandbox route to a Worker with static assets and a SQLite-backed Durable Object for shared limits. Credentials stay in runtime secrets. Public lookup defaults off.
+
 ## Intelligent CSV Import
 
 Added local CSV upload with comma, semicolon and tab parsing, a five-record preview, headerless support, mixed and complementary CIN/LLPIN detection, manual column choice, missing-cell preservation and CSV source metadata in results and exports. Added file and record safeguards without changing CIN or LLPIN validation rules.

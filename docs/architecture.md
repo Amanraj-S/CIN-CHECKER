@@ -1,6 +1,6 @@
 # Proposed architecture
 
-A static React page owns the input. The Render Node service mediates sandbox access. No application database, account system or background sync.
+A static React page owns the input. A Cloudflare Worker mediates sandbox access. The Durable Object holds only short-lived request counters.
 
 ```mermaid
 flowchart TD
@@ -38,8 +38,8 @@ src/
   registry/            browser client and status display
   utils/               export, search and clipboard
 shared/                safe registry contract and sample IDs
-server/render.ts       Render HTTP entry and static assets
-server/render-quota.ts Shared request limits in private Render Key Value
+worker/index.ts       Cloudflare HTTP entry, static assets and shared limits
+server/cloudflare-registry.ts  Sandbox settings and registry guard
 server/                secrets, quotas, upstream client and schemas
 tests/                 unit, component, server fixtures and e2e
 .github/workflows/     credential-free CI
@@ -61,6 +61,6 @@ The [batch entry points](../src/domain/batch.ts) share normalization and routing
 
 ## Module 07 implementation
 
-[RegistryProvider](../src/components/Registry.tsx) holds one in-flight request and shares results for duplicate IDs. Valid rows outside [the sample list](../shared/registry.ts) show an explanation immediately. The browser abandons a request after eight seconds. Clearing or editing unmounts the provider.
+[RegistryProvider](../src/components/Registry.tsx) holds one in-flight request and shares results for duplicate IDs. The public Worker checks the approved sandbox list before each outbound lookup. The browser abandons a request after eight seconds. Clearing or editing unmounts the provider.
 
-The loopback [Vite middleware](../server/local.ts) and [Render server](../server/render.ts) share a [request handler](../server/registry.ts). POST /api/registry accepts one format-valid CIN or LLPIN in a JSON field named id. The server checks the format before credentials, applies quotas and calls the fixed master data endpoint. FileSure's sandbox decides membership. The response contains a state and, on success, a name and optional status. There is no shared result store.
+The loopback [Vite middleware](../server/local.ts) and [Cloudflare Worker](../worker/index.ts) share a [request handler](../server/registry.ts). POST /api/registry accepts one approved sandbox CIN or LLPIN in a JSON field named id. The server checks the format before credentials, applies quotas and calls the fixed master data endpoint. Only approved sandbox identifiers reach FileSure. The response contains a state and, on success, a name and optional status. There is no shared result store.

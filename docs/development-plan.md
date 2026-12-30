@@ -17,6 +17,6 @@ Module 11 is the current review gate. Stop after each module for owner review. E
 |11|Playwright journeys and regression fixes|
 |12|Independent FileSure-style evaluation in docs/final-review.md, fresh install, new cases, fixes and retests|
 |13|Release notes, docs/deployment.md, original exports and disclosure review|
-|14|Separate owner authorization after passing release gates, Render deploy and signed-out HTTPS smoke tests|
+|14|Separate owner authorization after passing release gates, Cloudflare deployment and signed-out HTTPS smoke tests|
 
 Review categories are AI steering 35, architecture 20, functionality 20, presentation 15 and design 10. No score assigned. Transcripts and personal video remain owner deliverables.

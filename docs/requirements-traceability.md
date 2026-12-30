@@ -38,11 +38,11 @@ Module 03 implements the domain portion of M01–M08 and E03. See [V1–V5](../T
 |M07|Year where encoded|Year src/domain/cin.ts|T01 T02 clock boundaries|V1 V3 passed, plausibility only|
 |M08|Company type where encoded|Ownership src/domain/reference.ts|T01 T02 compare labels|V1 V2 passed, open dictionary|
 |M09|Bulk mobile and desktop use|Results src/components/Results.tsx|[Module 10](../TESTING.md#module-10)|Chromium widths and timing verified, physical devices pending|
-|M10|Public access without login|Page src/App.tsx and Render|T08 signed-out smoke|Module 14 authorization pending|
+|M10|Public access without login|Page src/App.tsx and Cloudflare Workers|T08 signed-out smoke|Module 14 authorization pending|
 
 |Enhancement ID|Feature|Proposed file|Verification|Basis and limit|
 |---|---|---|---|---|
-|E01|Optional registry|server/render.ts|[Module 07](../TESTING.md#module-07) fixtures and browser checks|F1, genuine lookup and public permission pending|
+|E01|Optional registry|worker/index.ts|[Module 07](../TESTING.md#module-07) fixtures and browser checks|F1, genuine lookup and public permission pending|
 |E02|Sample, clear, counters, privacy|src/components/Input.tsx|H1–H5|PASS in component and Chromium checks|
 |E03|Duplicates, search, filters, summary|src/domain/results.ts and src/components/Results.tsx|T03 T05 T07 counts|R01 and F08 cover line references and filtered counts|
 |E04|Copy and safe CSV|src/components/Results.tsx and src/domain/csv.ts|R03 T06|Copy tested with stubs, C08 covers export|

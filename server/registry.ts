@@ -119,7 +119,11 @@ async function lookup(
 }
 
 type Quota = (request: Request) => Promise<boolean>
-export function createRegistry(quota?: Quota, processLimit = 10) {
+export function createRegistry(
+  quota?: Quota,
+  processLimit = 10,
+  approvedSamples?: ReadonlySet<string>,
+) {
   const starts: number[] = []
   let active = 0
   let pausedUntil = 0
@@ -138,6 +142,8 @@ export function createRegistry(quota?: Quota, processLimit = 10) {
       const parsed = input.safeParse(await readJson(request, 1024))
       if (!parsed.success) return reply('unsupported', 400)
       id = parsed.data.id
+      if (approvedSamples && !approvedSamples.has(id))
+        return reply('unsupported', 403)
     } catch (error) {
       return reply('unavailable', error instanceof RangeError ? 413 : 400)
     }
