@@ -118,5 +118,5 @@ Use `npm run preview` to inspect dist locally. GitHub Actions runs the checks on
 
 - [Antigravity chat history](ai-chats/Antigravity_CHAT_HISTORY.md)
 - [ChatGPT project conversation](ai-chats/chatgpt-export-cin-checker-project-2026-12-30.md)
-- [Codex conversation (privacy-filtered public copy)](ai-chats/codex-cin-checker-full-chat-public.md)
+- [Codex conversation](ai-chats/codex-cin-checker-full-chat.md)
 - [Gemini project conversation](ai-chats/gemini-export-cin-checker-2026-12-30.md)
