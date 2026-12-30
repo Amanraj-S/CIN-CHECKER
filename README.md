@@ -17,11 +17,18 @@ A finance professional with a mixed list of Indian company and LLP identifiers s
 ## Format validation and registry checks
 
 1. **Check IDs** validates the format of each CIN or LLPIN in your browser. **Valid format** means the ID follows the expected structure. It does not confirm registration.
-2. **Check Registry** looks up one selected ID in the FileSure sandbox through our server. FileSure returns test data when a matching record is available. A missing sandbox record says nothing about live registration.
+2. **Check Registry** sends one selected ID through our server to the FileSure sandbox API. If the sandbox has a matching record, the app displays its name and available status.
+
+**This registry check uses test data only.** To verify whether a company or LLP is registered in the real world, check its master data on the [Ministry of Corporate Affairs (MCA) website](https://www.mca.gov.in/). A sandbox match or a missing record cannot establish live registration.
 
 ### Try a registry check
 
-Open the [FileSure sandbox test IDs](filesure-sandbox-ids.txt) and copy one or more IDs into **Paste IDs**, one per line. Click **Check IDs**, open **Details** for a valid row, then click **Check Registry**. Repeat for each record you want to look up.
+Download the [FileSure sandbox Excel workbook](filesure-sandbox-ids.xlsx) and open the **IDs** sheet. It contains 52 sample IDs. Choose either method to load them into the checker.
+
+- **Paste from Excel** — Copy cells `A2:A53` and paste them into **Paste IDs**.
+- **Import CSV** — With **IDs** selected in Excel, choose **Save As → CSV UTF-8 (Comma delimited)**. Save only the active sheet. In CIN Checker, choose **Import CSV** and select the saved `.csv` file. Confirm that the first row contains column headers.
+
+Click **Check IDs**, open **Details** for a valid row, then click **Check Registry**. Each click looks up just that ID.
 
 ## Find and export results
 
